@@ -30,6 +30,8 @@ CREATE TABLE Car(
                     vehicle_number VARCHAR(50) UNIQUE NOT NULL,
                     brand VARCHAR(50) NOT NULL,
                     model VARCHAR(50) NOT NULL,
+                    fuel_type ENUM("Benzin", "Diesel", "El", "Hybrid") NOT NULL,
+                    transmission ENUM("Automat", "Manuel") NOT NULL,
                     status ENUM("Lejet", "Ledig", "I værksted") NOT NULL
 );
 
@@ -58,8 +60,8 @@ CREATE TABLE Rental_agreement (
                                       REFERENCES Location(location_id),
 
                                   FOREIGN KEY (return_location_id)
-                                      REFERENCES Location(location_id),
-)
+                                      REFERENCES Location(location_id)
+);
 
 CREATE TABLE Damage_report(
                               damage_report_id INT AUTO_INCREMENT PRIMARY KEY,
