@@ -7,20 +7,20 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class ForretningsudviklingController {
+public class BusinessDeveloperController {
 
-    @GetMapping("/forretningsudvikling")
-    public String showForretningsudvikling(HttpSession session) {
+    @GetMapping("/businessDeveloper")
+    public String showBusinessDeveloper(HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
             return "redirect:login";
         }
 
-        if (employee.getRole() != Role.FORRETNINGSUDVIKLING) {
+        if (employee.getRole() != Role.BUSINESS_DEVELOPMENT) {
             return "redirect:login";
         }
 
-        return "forretningsudvikling";
+        return "businessDeveloper";
     }
 }
