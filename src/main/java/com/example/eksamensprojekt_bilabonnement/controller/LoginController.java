@@ -49,16 +49,16 @@ public class LoginController {
 
         session.setAttribute("employee", employee);
 
-        if (employee.getRole() == Role.DATAREGISTRERING) {
-            return "redirect:/dataregistrering";
+        if (employee.getRole() == Role.DATA_ENTRY) {
+            return "redirect:/dataEntry";
         }
 
-        if (employee.getRole() == Role.SKADE_OG_UDBEDRING) {
-            return "redirect:/skade_og_udbedring";
+        if (employee.getRole() == Role.DAMAGE_REPAIR) {
+            return "redirect:/damageRepair";
         }
 
-        if (employee.getRole() == Role.FORRETNINGSUDVIKLING) {
-            return "redirect:/forretningsudvikling";
+        if (employee.getRole() == Role.BUSINESS_DEVELOPMENT) {
+            return "redirect:/businessDeveloper";
         }
 
         session.invalidate();
