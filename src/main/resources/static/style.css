@@ -1,0 +1,81 @@
+/* Hele siden */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #153451;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Den hvide login-boks */
+.login-formular {
+    background-color: white;
+    width: 300px;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Overskrift */
+h1 {
+    text-align: center;
+    color: #202b35;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Felterne */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 17px;
+    color: #202b35;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1.5px solid #9aaaba;
+    border-radius: 11px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #205bb2;
+}
+
+/* Login-knap */
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #205bb2;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: #17488f;
+}
+
+/* Fejlbeskeder */
+.error {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}

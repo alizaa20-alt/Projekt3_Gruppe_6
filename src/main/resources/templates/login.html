@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class = "login-formular">
+
+    <h1>Medarbejderlogin</h1>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+
+             <label>Brugernavn</label>
+             <input type="text" name="username" maxlength="50" required>
+
+             <p class="error"
+                th:if="${errors != null and errors.containsKey('username')}"
+                th:text="${errors.get('username')}">
+             </p>
+
+        </div>
+
+        <div class="form-group">
+
+             <label>Adgangskode</label>
+             <input type="password" name="password" maxlength="50" required>
+
+             <p class="error"
+                th:if="${errors != null and errors.containsKey('password')}"
+                th:text="${errors.get('password')}">
+             </p>
+
+             <button type="submit" class="btn">
+                 Login
+             </button>
+
+        </div>
+
+    </form>
+
+    <p class="error"
+       th:if="${error != null}"
+       th:text="${error}" >
+    </p>
+
+</div>
+
+</body>
+</html>
