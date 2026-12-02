@@ -23,3 +23,11 @@ INSERT INTO Employee (username, password, role) VALUES
     ('mekaniker', 'test123', 'SKADE_OG_UDBEDRING'),
     ('forretningsudvikler', 'test123', 'FORRETNINGSUDVIKLING'
 );
+
+INSERT INTO Location (city, street_name, street_number) VALUES
+    ("Amager", "Løjtegårdsvej", 153),
+    ("Ballerup", "Brydehusvej", 18),
+    ("Hillerød", "Lokesvej", 2),
+    ("Odense", "Egegårdsvej", 3),
+    ("Esbjerg", "Spangsbjerg Møllevej",99);
+
