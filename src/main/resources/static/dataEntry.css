@@ -22,9 +22,15 @@ body {
     gap: 25px;
 }
 
+.logo {
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 15px;
+}
 
 .logo img {
-    height: 45px;
+    height: 65px;
     width: auto;
     object-fit: contain;
 }
