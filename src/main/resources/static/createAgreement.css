@@ -129,7 +129,7 @@ h1 {
     height: 57px;
     padding: 0 15px;
     border: 1px solid #9aaaba;
-    border-radius: 11px;
+    border-radius: 15px;
     background-color: white;
     color: #202b36;
     font-size: 17px;
@@ -138,7 +138,7 @@ h1 {
 
 .form-group select:focus,
 .form-group input:focus {
-    border-color: #2161b5;
+    border-color: #205bb2;
 }
 
 
