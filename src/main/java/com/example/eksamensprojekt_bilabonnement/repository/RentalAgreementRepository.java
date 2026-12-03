@@ -1,0 +1,79 @@
+package com.example.eksamensprojekt_bilabonnement.repository;
+
+import com.example.eksamensprojekt_bilabonnement.model.RentalAgreement;
+import com.example.eksamensprojekt_bilabonnement.model.Status;
+import com.example.eksamensprojekt_bilabonnement.model.SubscriptionType;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import javax.xml.crypto.Data;
+import java.sql.*;
+import java.util.ArrayList;
+
+@Repository
+public class RentalAgreementRepository {
+
+    @Autowired
+    DataSource dataSource;
+
+    public void createRentalAgreement(RentalAgreement agreement) {
+
+        String sql = "INSERT INTO Rental_agreement (employee_id, car_id, customer_id, pickup_location_id," +
+                "return_location_id, subscription_type, price, start_date, end_date)" +
+                "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, agreement.getEmployeeId());
+            statement.setInt(2, agreement.getCarId());
+            statement.setInt(3, agreement.getCustomerId());
+            statement.setInt(4, agreement.getPickupLocationId());
+            statement.setInt(5, agreement.getReturnLocationId());
+            statement.setString(6, agreement.getSubscriptionType().name());
+            statement.setDouble(7, agreement.getPrice());
+            statement.setDate(8, Date.valueOf(agreement.getStartDate()));
+            statement.setDate(9, Date.valueOf(agreement.getEndDate()));
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public ArrayList<RentalAgreement> getAllRentalAgreements() {
+        ArrayList<RentalAgreement> rentalAgreements = new ArrayList<>();
+
+        String sql = "SELECT * FROM Rental_agreement";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery()) {
+
+            while(resultSet.next()) {
+                RentalAgreement rentalAgreement = new RentalAgreement(
+                        resultSet.getInt("rental_agreement_id"),
+                        resultSet.getInt("employee_id"),
+                        resultSet.getInt("car_id"),
+                        resultSet.getInt("customer_id"),
+                        resultSet.getInt("pickup_location_id"),
+                        resultSet.getInt("return_location_id"),
+                        SubscriptionType.valueOf(resultSet.getString("subscription_type")),
+                        resultSet.getDouble("price"),
+                        resultSet.getDate("start_date").toLocalDate(),
+                        resultSet.getDate("end_date").toLocalDate()
+                );
+
+                rentalAgreements.add(rentalAgreement);
+            }
+
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return rentalAgreements;
+    }
+}

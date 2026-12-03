@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opret lejeaftale</title>
+
+    <link rel="stylesheet" th:href="@{/createAgreement.css}">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">
+        <img class="logo"
+             th:src="@{/bilabonnement_Logo.jpg}"
+             alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a class="active">Lejeaftaler</a>
+        <a>Kunder</a>
+        <a>Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Dataregistrering</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+
+<!-- Indhold -->
+<main class="container">
+
+    <h1>Opret lejeaftale</h1>
+
+    <form class="agreement-form"
+          th:action="@{/createAgreement}"
+          th:object="${agreement}"
+          method="post">
+
+        <div class="form-grid">
+
+            <!-- Kunde -->
+            <div class="form-group">
+                <label for="customer">Vælg kunde</label>
+
+                <select id="customer" th:field="*{customerId}" required>
+                    <option value="0" disabled>Vælg kunde...</option>
+
+                    <option th:each="customer : ${customers}"
+                            th:value="${customer.id}"
+                            th:text="${customer.first_name + ' ' + customer.last_name}">
+                    </option>
+                </select>
+            </div>
+
+
+            <!-- Bil -->
+            <div class="form-group">
+                <label for="car">Vælg bil (kun ledige)</label>
+
+                <select id="car" th:field="*{carId}" required>
+                    <option value="0" disabled>Vælg bil...</option>
+
+                    <option th:each="car : ${cars}"
+                            th:value="${car.id}"
+                            th:text="${car.brand + ' ' + car.model + ' - ' + car.licensePlate}">
+                    </option>
+                </select>
+            </div>
+
+
+            <!-- Abonnementstype -->
+            <div class="form-group">
+                <label for="subscriptionType">Abonnementstype</label>
+
+                <select id="subscriptionType"
+                        th:field="*{subscriptionType}" required>
+
+                    <option value="" disabled>Vælg abonnement...</option>
+
+                    <option th:each="type : ${subscriptionTypes}"
+                            th:value="${type}"
+                            th:text="${type.displayName}">
+                    </option>
+                </select>
+            </div>
+
+
+            <!-- Startdato -->
+            <div class="form-group">
+                <label for="startDate">Startdato</label>
+
+                <input type="date"
+                       id="startDate"
+                       th:field="*{startDate}"
+                       required>
+            </div>
+
+
+            <!-- Afhentningssted -->
+            <div class="form-group">
+                <label for="pickupLocation">Afhentningssted</label>
+
+                <select id="pickupLocation"
+                        th:field="*{pickupLocationId}" required>
+
+                    <option value="0" disabled>Vælg afhentningssted...</option>
+
+                    <option th:each="location : ${locations}"
+                            th:value="${location.id}"
+                            th:text="${location.city + ' - ' + location.street_name + ' ' + location.street_number}">
+                    </option>
+                </select>
+            </div>
+
+
+            <!-- Afleveringssted -->
+            <div class="form-group">
+                <label for="returnLocation">Afleveringssted</label>
+
+                <select id="returnLocation"
+                        th:field="*{returnLocationId}" required>
+
+                    <option value="0" disabled>Vælg afleveringssted...</option>
+
+                    <option th:each="location : ${locations}"
+                            th:value="${location.id}"
+                            th:text="${location.city + ' - ' + location.street_name + ' ' + location.street_number}">
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- Knapper -->
+        <div class="form-buttons">
+            <a th:href="@{/rentalAgreements}" class="cancel-button">Annuller</a>
+
+            <button type="submit" class="submit-button">
+                Opret lejeaftale
+            </button>
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

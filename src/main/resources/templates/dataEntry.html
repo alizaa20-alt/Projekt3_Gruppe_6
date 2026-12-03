@@ -1,11 +1,118 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lejeaftaler</title>
+
+    <link rel="stylesheet" th:href="@{/dataEntry.css}">
+
 </head>
+
 <body>
 
-<h2>Dataregistrering</h2>
+<!-- Navigation -->
+<nav class="navbar">
+
+    <div class="logo">
+        <img class="logo"
+             th:src="@{/bilabonnement_Logo.jpg}"
+             alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/rentalAgreements}" class="active">Lejeaftaler</a>
+        <a th:href="@{/customers}">Kunder</a>
+        <a th:href="@{/cars}">Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Dataregistrering</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
+
+
+<!-- Indhold -->
+<main class="container">
+
+    <!-- Overskrift og opret-knap -->
+    <div class="page-header">
+
+        <h1>Lejeaftaler</h1>
+
+        <a th:href="@{/getCreateForm}" class="create-button">
+            + Opret lejeaftale
+        </a>
+
+    </div>
+
+
+    <!-- Tabel -->
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>KundeID</th>
+                <th>BilID</th>
+                <th>Abonnement</th>
+                <th>Startdato</th>
+                <th>Slutdato</th>
+                <th>Handlinger</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="agreement : ${rentalAgreements}">
+
+                <td th:text="${agreement.id}"></td>
+
+                <td th:text="${agreement.customerId}"></td>
+
+                <td th:text="${agreement.carId}"></td>
+
+                <td th:text="${agreement.subscriptionType.displayName}"></td>
+
+                <td th:text="${agreement.startDate}"></td>
+
+                <td th:text="${agreement.endDate}"></td>
+
+                <td class="actions">
+
+                    <a th:href="@{/viewRentalAgreement(id=${agreement.id})}">
+                        Vis
+                    </a>
+
+                    ·
+
+                    <a th:href="@{/editRentalAgreement(id=${agreement.id})}">
+                        Rediger
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <!-- Hvis der ikke findes lejeaftaler -->
+            <tr th:if="${#lists.isEmpty(rentalAgreements)}">
+                <td colspan="7" class="empty-message">
+                    Der er ingen lejeaftaler at vise.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
 </body>
 </html>

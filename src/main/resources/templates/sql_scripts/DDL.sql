@@ -30,9 +30,9 @@ CREATE TABLE Car(
       vehicle_number VARCHAR(50) UNIQUE NOT NULL,
       brand VARCHAR(50) NOT NULL,
       model VARCHAR(50) NOT NULL,
-      fuel_type ENUM("Benzin", "Diesel", "El", "Hybrid") NOT NULL,
+      fuel_type ENUM("Benzin", "Diesel") NOT NULL,
       transmission ENUM("Automat", "Manuel") NOT NULL,
-      status ENUM("Lejet", "Ledig", "I værksted") NOT NULL
+      status ENUM("Lejet", "Ledig", "Værksted") NOT NULL
 );
 
 CREATE TABLE Rental_agreement (

@@ -50,7 +50,7 @@ public class LoginController {
         session.setAttribute("employee", employee);
 
         if (employee.getRole() == Role.DATA_ENTRY) {
-            return "redirect:/dataEntry";
+            return "redirect:/rentalAgreements";
         }
 
         if (employee.getRole() == Role.DAMAGE_REPAIR) {
@@ -62,14 +62,14 @@ public class LoginController {
         }
 
         session.invalidate();
-        return "redirect:/login";
+        return "redirect:/getLogin";
 
     }
 
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/login";
+        return "redirect:/getLogin";
 
     }
 
