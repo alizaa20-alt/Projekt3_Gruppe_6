@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
 </head>
 <body>
+<nav class="navbar">
+
+    <div class="logo">Logo</div>
+
+    <div class="nav-links">
+        <a th:href="@{/cars}">Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Forretningsudvikling</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
 
 <h2>Forretningsudvikling</h2>
 

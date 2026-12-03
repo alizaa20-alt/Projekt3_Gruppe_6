@@ -1,0 +1,190 @@
+
+/* Generel styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202b36;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    height: 70px;
+    background-color: #15324f;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 25px;
+}
+
+
+.logo img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 24px 5px;
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+}
+
+nav a:hover {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.role {
+    background-color: #294d70;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+}
+
+/* Hovedindhold */
+.container {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Overskrift og opret-knap */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.create-button {
+    background-color: #205bb0;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.create-button:hover {
+    background-color: #17488f;
+}
+
+/* Tabel */
+.table-container {
+    background-color: white;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #e6edf7;
+    color: #183653;
+}
+
+th {
+    text-align: left;
+    padding: 13px 15px;
+    font-weight: bold;
+}
+
+td {
+    padding: 13px 15px;
+    border-top: 1px solid #dce3eb;
+}
+
+tbody tr:hover {
+    background-color: #f7f9fc;
+}
+
+/* Handlinger */
+.actions a {
+    color: #205bb0;
+    text-decoration: underline;
+}
+
+.actions a:hover {
+    color: #17488f;
+}
+
+/* Ingen lejeaftaler */
+.empty-message {
+    text-align: center;
+    padding: 22px;
+    color: #687786;
+}
+
+/* Mindre skærme */
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-right {
+        margin-left: 0;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .page-header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 1000px;
+    }
+}

@@ -20,10 +20,10 @@ public class CarRepository {
     @Autowired
     DataSource dataSource;
 
-    public ArrayList<Car> getAllCars() {
+    public ArrayList<Car> getAllAvailableCars() {
         ArrayList<Car> cars = new ArrayList<>();
 
-        String sql = "SELECT * FROM Car";
+        String sql = "SELECT * FROM Car WHERE status = 'Ledig'";
 
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql);
@@ -52,5 +52,22 @@ public class CarRepository {
         return cars;
     }
 
-}
+    public void updateCarStatus(int carId, Status status) {
+        String sql = "UPDATE Car SET status = ? WHERE car_id = ?";
 
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, status.name());
+            statement.setInt(2, carId);
+
+            statement.executeUpdate();
+
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+}

@@ -14,14 +14,14 @@ VALUES
     ('AB12345', '1001', 'Fiat', '500C Connect 70HK', 'Ledig', 'Benzin', 'Manuel'),
     ('CD23456', '1002', 'Fiat', '500 Bellavita Cabriolet', 'Lejet', 'Diesel', 'Manuel'),
     ('EF34567', '1003', 'Mitsubishi', 'Space Star Invite+', 'Ledig', 'Benzin', 'Manuel'),
-    ('GH45678', '1004', 'Peugeot', '208 Allure+ 100HK', 'Lejet', 'El', 'Manuel'),
+    ('GH45678', '1004', 'Peugeot', '208 Allure+ 100HK', 'Lejet', 'Benzin', 'Manuel'),
     ('IJ56789', '1005', 'Citroen', 'C3 VTR Sport 83HK', 'Ledig', 'Benzin', 'Automat'),
-    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'I værksted', 'Diesel', 'Automat');
+    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'Værksted', 'Diesel', 'Automat');
 
 INSERT INTO Employee (username, password, role) VALUES
-    ('dataregistrering', 'test123', 'DATAREGISTRERING'),
-    ('mekaniker', 'test123', 'SKADE_OG_UDBEDRING'),
-    ('forretningsudvikler', 'test123', 'FORRETNINGSUDVIKLING'
+    ('dataregistrering', 'test123', 'DATA_ENTRY'),
+    ('mekaniker', 'test123', 'DAMAGE_REPAIR'),
+    ('forretningsudvikler', 'test123', 'BUSINESS_DEVELOPMENT'
 );
 
 INSERT INTO Location (city, street_name, street_number) VALUES
