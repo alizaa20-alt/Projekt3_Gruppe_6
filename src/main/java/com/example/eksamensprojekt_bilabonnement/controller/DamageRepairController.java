@@ -15,11 +15,11 @@ public class DamageRepairController {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
-            return "redirect:login";
+            return "redirect:/getLogin";
         }
 
         if (employee.getRole() != Role.DAMAGE_REPAIR) {
-            return "redirect:login";
+            return "redirect:/getLogin";
         }
 
         return "damageRepair";

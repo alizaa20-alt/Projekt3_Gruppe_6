@@ -14,11 +14,11 @@ public class BusinessDeveloperController {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
-            return "redirect:login";
+            return "redirect:/getLogin";
         }
 
         if (employee.getRole() != Role.BUSINESS_DEVELOPMENT) {
-            return "redirect:login";
+            return "redirect:/getLogin";
         }
 
         return "businessDeveloper";
