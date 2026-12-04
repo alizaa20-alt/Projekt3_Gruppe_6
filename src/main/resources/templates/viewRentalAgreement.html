@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lejeaftale detaljer</title>
+    <link rel="stylesheet" th:href="@{/viewRentalAgreement.css}">
+</head>
+<body>
+
+<!-- Navigation (samme som forsiden) -->
+<nav class="navbar">
+    <div class="logo">
+        <img class="logo"
+             th:src="@{/bilabonnement_Logo.jpg}"
+             alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a class="active">Lejeaftaler</a>
+        <a>Kunder</a>
+        <a>Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <<span> class="role">Rolle: Dataregistrering</<span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+<!-- Hovedindhold -->
+<main class="container">
+
+    <h1 th:text="'Lejeaftale ' + ${agreement.id}"></h1>
+
+    <!-- Detalje-boks med to kolonner -->
+    <div class="details-card">
+        <table class="details-table">
+            <tbody>
+            <tr>
+                <th>Kunde</th>
+                <td th:text="${customer.email}"></td>
+            </tr>
+            <tr>
+                <th>Bil</th>
+                <td th:text="${car.brand + ' ' + car.model + ' | ' + car.licensePlate }"></td>
+            </tr>
+            <tr>
+                <th>Abonnement</th>
+                <td th:text="${agreement.subscriptionType?.displayName}"></td>
+            </tr>
+            <tr>
+                <th>Månedlig pris</th>
+                <td th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'">3.499,00 kr.</td>
+            </tr>
+            <tr>
+                <th>Startdato</th>
+                <td th:text="${#temporals.format(agreement.startDate, 'dd-MM-yyyy')}">01-10-2026</td>
+            </tr>
+            <tr>
+                <th>Slutdato</th>
+                <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}">01-04-2027</td>
+            </tr>
+            <tr>
+                <th>Afhentningssted</th>
+                <td th:text="${pickupLocation.city + ' (' + pickupLocation.street_name + ' ' + pickupLocation.street_number + ')'}"></td>
+            </tr>
+            <tr>
+                <th>Afleveringssted</th>
+                <td th:text="${returnLocation.city + ' (' + returnLocation.street_name + ' ' + returnLocation.street_number + ')'}"></td>
+            </tr>
+            <tr>
+                <th>Oprettet af</th>
+                <td th:text="${createdBy.username}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Knapper nederst til højre -->
+    <div class="bottom-actions">
+        <a th:href="@{/rentalAgreements}" class="back-button">Tilbage</a>
+        <a th:href="@{/editRentalAgreement(id=${agreement.id})}" class="edit-button">Rediger</a>
+    </div>
+
+</main>
+
+</body>
+</html>

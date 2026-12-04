@@ -43,4 +43,28 @@ public class LocationRepository {
 
         return locations;
     }
+
+    public Location getLocationById(int id) {
+        String sql = "SELECT * FROM Location WHERE location_id = ?";
+        Location location = new Location();
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                location.setId(resultSet.getInt("location_id"));
+                location.setCity(resultSet.getString("city"));
+                location.setStreet_name(resultSet.getString("street_name"));
+                location.setStreet_number(resultSet.getInt("street_number"));
+            }
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return location;
+    }
 }

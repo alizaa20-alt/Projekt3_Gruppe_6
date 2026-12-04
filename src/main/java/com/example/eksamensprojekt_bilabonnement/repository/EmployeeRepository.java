@@ -44,4 +44,28 @@ public class EmployeeRepository {
 
         return null;
     }
+
+    public Employee getEmployeeById(int id) {
+        String sql = "SELECT * FROM Employee WHERE employee_id = ?";
+        Employee employee = new Employee();
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                employee.setId(resultSet.getInt("employee_id"));
+                employee.setUsername(resultSet.getString("username"));
+                employee.setPassword(resultSet.getString("password"));
+                employee.setRole(Role.valueOf(resultSet.getString("role")));
+            }
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return employee;
+    }
 }

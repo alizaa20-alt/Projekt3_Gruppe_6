@@ -61,7 +61,7 @@ CREATE TABLE Rental_agreement (
 
       FOREIGN KEY (return_location_id)
           REFERENCES Location(location_id)
-);
+) AUTO_INCREMENT = 100;
 
 CREATE TABLE Damage_report(
       damage_report_id INT AUTO_INCREMENT PRIMARY KEY,
