@@ -1,0 +1,66 @@
+package com.example.eksamensprojekt_bilabonnement.repository;
+
+import com.example.eksamensprojekt_bilabonnement.model.DamageReport;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.sql.*;
+import java.util.ArrayList;
+
+@Repository
+public class DamageReportRepository {
+
+    @Autowired
+    DataSource dataSource;
+
+    public void createDamageReport(DamageReport report) {
+        String sql = "INSERT INTO Damage_report(rental_agreement_id, report_date, employee_id, total_price)" +
+                "VALUES(?, ?, ?, ?)";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, report.getRentalAgreementId());
+            statement.setDate(2, Date.valueOf(report.getReportDate()));
+            statement.setInt(3, report.getEmployeeId());
+            statement.setDouble(4, report.getTotalPrice());
+
+            statement.executeUpdate();
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public ArrayList<DamageReport> getAllDamageRepports() {
+        String sql = "SELECT * FROM Damage_report";
+
+        ArrayList<DamageReport> damageReports = new ArrayList<>();
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery()) {
+
+            while(resultSet.next()) {
+                DamageReport damageReport = new DamageReport(
+                        resultSet.getInt("damage_report_id"),
+                        resultSet.getInt("rental_agreement_id"),
+                        resultSet.getDate("report_date").toLocalDate(),
+                        resultSet.getInt("employee_id"),
+                        resultSet.getDouble("total_price")
+                );
+
+                damageReports.add(damageReport);
+            }
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return damageReports;
+    }
+
+
+}

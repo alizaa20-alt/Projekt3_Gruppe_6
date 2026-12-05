@@ -37,14 +37,14 @@ public class LoginController {
 
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
-            return "login";
+            return "redirect:/getLogin";
         }
 
         Employee employee = employeeRepository.login(username, password);
 
         if (employee == null) {
             model.addAttribute("error", "Forkert brugernavn eller adgangskode");
-            return "login";
+            return "redirect:/getLogin";
         }
 
         session.setAttribute("employee", employee);
