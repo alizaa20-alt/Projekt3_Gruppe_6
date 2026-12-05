@@ -33,7 +33,7 @@ public class DamageReportController {
     CarRepository carRepository;
 
     @GetMapping("/getCreateDamageReport")
-    public String showCreateDamageReport(Model model, HttpSession session) {
+    public String showCreateDamageReport(@RequestParam("rentalAgreementId") int rentalAgreementId, Model model, HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -44,10 +44,10 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
-        ArrayList<RentalAgreement> expiredAgreementsWithoutReports = damageReportService.getExpiredAgreementsWithoutReports();
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(rentalAgreementId);
 
+        model.addAttribute("agreement", agreement);
         model.addAttribute("damageReport", new DamageReport());
-        model.addAttribute("expiredAgreements", expiredAgreementsWithoutReports);
 
         return "createDamageReport";
     }
@@ -81,7 +81,7 @@ public class DamageReportController {
     }
 
     @GetMapping("/damageReports")
-    public String showDamageReports(HttpSession session) {
+    public String showDamageReports(Model model,HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -91,6 +91,13 @@ public class DamageReportController {
         if (employee.getRole() != Role.DAMAGE_REPAIR) {
             return "redirect:/getLogin";
         }
+
+        ArrayList<RentalAgreement> expiredAgreementsWithoutReports = damageReportService.getExpiredAgreementsWithoutReports();
+        ArrayList<DamageReport> damageReports = damageReportRepository.getAllDamageRepports();
+
+        model.addAttribute("expiredAgreements", expiredAgreementsWithoutReports);
+        model.addAttribute("damageReports", damageReports);
+
 
         return "damageReports";
     }
