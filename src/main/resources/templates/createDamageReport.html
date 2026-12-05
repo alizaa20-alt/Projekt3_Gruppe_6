@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Opret skadesrapport</title>
+
+    <link rel="stylesheet" th:href="@{/createDamageReport.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img class="logo"
+             th:src="@{/bilabonnement_Logo.jpg}"
+             alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a class="active">Skadesrapporter</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Skade og udbedring</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <h1>Opret skadesrapport</h1>
+
+    <form th:action="@{/createDamageReport}"
+          th:object="${damageReport}"
+          method="post">
+
+        <div class="form-container">
+
+            <label for="rentalAgreementId">Vælg lejeaftale</label>
+
+            <select id="rentalAgreementId"
+                    name="rentalAgreementId"
+                    required>
+
+                <option value="0" disabled selected>Vælg lejeaftale</option>
+
+                <option th:each="agreement : ${expiredAgreements}"
+                        th:value="${agreement.id}"
+                        th:text="${'Lejeaftale ' + agreement.id}">
+                </option>
+
+            </select>
+
+            <p class="info-text">
+                Vælg en udløbet lejeaftale, der mangler en skadesrapport.
+            </p>
+
+            <div class="no-damage-section">
+
+                <h3>Er der nogen skader på bilen?</h3>
+
+                <p>
+                    Hvis bilen ikke har nogen skader, kan du oprette
+                    rapporten uden at tilføje skader.
+                </p>
+
+                <button type="submit" class="save-button">
+                    Ingen skader – opret rapport
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

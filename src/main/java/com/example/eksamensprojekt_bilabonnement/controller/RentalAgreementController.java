@@ -35,11 +35,11 @@ public class RentalAgreementController {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
-            return "redirect:getLogin";
+            return "redirect:/getLogin";
         }
 
         if (employee.getRole() != Role.DATA_ENTRY) {
-            return "redirect:getLogin";
+            return "redirect:/getLogin";
         }
 
         model.addAttribute("agreement", new RentalAgreement());

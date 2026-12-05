@@ -76,4 +76,35 @@ public class RentalAgreementRepository {
 
         return rentalAgreements;
     }
+
+    public RentalAgreement getRentalAgreementById(int id) {
+        String sql = "SELECT * FROM Rental_agreement WHERE rental_agreement_id = ?";
+        RentalAgreement rentalAgreement = new RentalAgreement();
+
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if(resultSet.next()) {
+                rentalAgreement.setId(resultSet.getInt("rental_agreement_id"));
+                rentalAgreement.setEmployeeId(resultSet.getInt("employee_id"));
+                rentalAgreement.setCarId(resultSet.getInt("car_id"));
+                rentalAgreement.setCustomerId(resultSet.getInt("customer_id"));
+                rentalAgreement.setPickupLocationId(resultSet.getInt("pickup_location_id"));
+                rentalAgreement.setReturnLocationId(resultSet.getInt("return_location_id"));
+                rentalAgreement.setSubscriptionType(SubscriptionType.valueOf(resultSet.getString("subscription_type")));
+                rentalAgreement.setPrice(resultSet.getDouble("pricd"));
+                rentalAgreement.setStartDate(resultSet.getDate("start_date").toLocalDate());
+                rentalAgreement.setEndDate(resultSet.getDate("end_date").toLocalDate());
+            }
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return rentalAgreement;
+    }
 }

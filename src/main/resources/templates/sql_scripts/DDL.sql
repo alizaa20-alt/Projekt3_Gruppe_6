@@ -67,6 +67,7 @@ CREATE TABLE Damage_report(
       damage_report_id INT AUTO_INCREMENT PRIMARY KEY,
       rental_agreement_id INT NOT NULL UNIQUE,
       report_date DATE NOT NULL,
+      total_price DECIMAL(10,2) NOT NULL,
       employee_id INT NOT NULL,
 
       FOREIGN KEY (rental_agreement_id)

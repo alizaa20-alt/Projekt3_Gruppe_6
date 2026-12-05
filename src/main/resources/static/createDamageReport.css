@@ -1,0 +1,144 @@
+
+/* Generel styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202b36;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    height: 70px;
+    background-color: #15324f;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 25px;
+}
+
+.logo {
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 15px;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 24px 5px;
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+}
+
+nav a:hover {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.role {
+    background-color: #294d70;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 24px;
+
+}
+
+.form-container {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: 25px auto 0;
+}
+
+.form-container label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9aaaba;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.info-text {
+    color: #687786;
+    margin-top: 10px;
+}
+
+.no-damage-section {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #dce3eb;
+}
+
+.no-damage-section h3 {
+    margin-bottom: 10px;
+}
+
+.no-damage-section p {
+    color: #687786;
+    margin-bottom: 20px;
+}
+
+.save-button {
+    background-color: #205bb0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background-color: #17488f;
+}
