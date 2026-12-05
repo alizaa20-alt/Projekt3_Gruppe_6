@@ -1,0 +1,189 @@
+
+/* Generel styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202b36;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    height: 70px;
+    background-color: #15324f;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 25px;
+}
+
+.logo {
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 15px;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 24px 5px;
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+}
+
+nav a:hover {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.role {
+    background-color: #294d70;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+}
+
+/* Hovedindhold */
+.container {
+    max-width: 960px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0 0 20px 0;
+    color: #202b36;
+}
+
+/* Detalje-boks (ligesom på billedet) */
+.details-card {
+    background-color: white;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.details-table tr {
+    border-bottom: 1px solid #dce3eb;
+}
+
+.details-table tr:last-child {
+    border-bottom: none;
+}
+
+/* Venstre kolonne med lyseblå baggrund som på billedet */
+.details-table th {
+    width: 34%;
+    background-color: #e6edf7;
+    color: #183653;
+    text-align: left;
+    padding: 15px 20px;
+    font-weight: bold;
+    border-right: 1px solid #d5dee8;
+}
+
+/* Højre kolonne med hvid baggrund */
+.details-table td {
+    background-color: #ffffff;
+    color: #202b36;
+    padding: 15px 20px;
+}
+
+/* Knapper nederst til højre */
+.bottom-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.back-button {
+    background-color: #ffffff;
+    color: #202b36;
+    border: 1px solid #c5d0dc;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-button:hover {
+    background-color: #eef2f7;
+}
+
+.edit-button {
+    background-color: #205bb0;
+    color: white;
+    text-decoration: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.edit-button:hover {
+    background-color: #17488f;
+}
+
+/* Mindre skærme */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-right {
+        margin-left: 0;
+    }
+
+    .details-table th {
+        width: 42%;
+    }
+}
