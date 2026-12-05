@@ -1,10 +1,7 @@
 package com.example.eksamensprojekt_bilabonnement.controller;
 
 import com.example.eksamensprojekt_bilabonnement.model.*;
-import com.example.eksamensprojekt_bilabonnement.repository.CarRepository;
-import com.example.eksamensprojekt_bilabonnement.repository.CustomerRepository;
-import com.example.eksamensprojekt_bilabonnement.repository.LocationRepository;
-import com.example.eksamensprojekt_bilabonnement.repository.RentalAgreementRepository;
+import com.example.eksamensprojekt_bilabonnement.repository.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 
@@ -29,6 +27,9 @@ public class RentalAgreementController {
 
     @Autowired
     LocationRepository locationRepository;
+
+    @Autowired
+    EmployeeRepository employeeRepository;
 
     @GetMapping("/getCreateForm")
     public String showCreateForm(Model model, HttpSession session) {
@@ -93,4 +94,36 @@ public class RentalAgreementController {
 
         return "dataEntry";
     }
+
+
+    @GetMapping("/viewRentalAgreement")
+    public String viewRentalAgreement(@RequestParam("id") int id, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/getLogin";
+        }
+
+        RentalAgreement rentalAgreement = rentalAgreementRepository.getRentalAgreementById(id);
+
+        Employee createdBy = employeeRepository.getEmployeeById(rentalAgreement.getEmployeeId());
+        Customer customer = customerRepository.getCustomerById(rentalAgreement.getCustomerId());
+        Car car = carRepository.getCarById(rentalAgreement.getCarId());
+        Location pickupLocation = locationRepository.getLocationById(rentalAgreement.getPickupLocationId());
+        Location returnLocation = locationRepository.getLocationById(rentalAgreement.getReturnLocationId());
+
+        model.addAttribute("agreement", rentalAgreement);
+        model.addAttribute("createdBy", createdBy);
+        model.addAttribute("customer", customer);
+        model.addAttribute("car", car);
+        model.addAttribute("pickupLocation", pickupLocation);
+        model.addAttribute("returnLocation", returnLocation);
+
+        return "viewRentalAgreement";
+    }
+}
 }
