@@ -44,4 +44,29 @@ public class CustomerRepository {
 
         return customers;
     }
+
+    public Customer getCustomerById(int id) {
+        String sql = "SELECT * FROM Customer WHERE customer_id = ?";
+        Customer customer = new Customer();
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                customer.setId(resultSet.getInt("customer_id"));
+                customer.setFirst_name(resultSet.getString("first_name"));
+                customer.setLast_name(resultSet.getString("last_name"));
+                customer.setEmail(resultSet.getString("email"));
+                customer.setPhone_number(resultSet.getInt("phone_number"));
+            }
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return customer;
+    }
 }
