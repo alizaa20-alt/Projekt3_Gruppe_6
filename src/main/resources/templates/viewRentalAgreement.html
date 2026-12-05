@@ -51,15 +51,15 @@
             </tr>
             <tr>
                 <th>Månedlig pris</th>
-                <td th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'">3.499,00 kr.</td>
+                <td th:text="${numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'">3.499,00 kr.</td>
             </tr>
             <tr>
                 <th>Startdato</th>
-                <td th:text="${#temporals.format(agreement.startDate, 'dd-MM-yyyy')}">01-10-2026</td>
+                <td th:text="${temporals.format(agreement.startDate, 'dd-MM-yyyy')}">01-10-2026</td>
             </tr>
             <tr>
                 <th>Slutdato</th>
-                <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}">01-04-2027</td>
+                <td th:text="${temporals.format(agreement.endDate, 'dd-MM-yyyy')}">01-04-2027</td>
             </tr>
             <tr>
                 <th>Afhentningssted</th>
