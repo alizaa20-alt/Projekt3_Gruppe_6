@@ -1,24 +1,86 @@
 <!DOCTYPE html>
-<html lang="da"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="da" xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Forretningsudvikling</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – Forretningsudvikling</title>
+    <link rel="stylesheet" th:href="@{/businessDeveloper.css}">
 </head>
 <body>
 
-<h1>Dashboard – Forretningsudvikling</h1>
+<!-- Navigation (samme som resten af systemet) -->
+<nav class="navbar">
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
 
-<h2>Aktuelt udlejede biler</h2>
-<p th:text="${stats.activeRentals}">0</p>
+    <div class="nav-links">
+        <a th:href="@{/businessDeveloper}" class="active">Dashboard</a>
+        <a th:href="@{/cars}">Biler</a>
+    </div>
 
-<h2>Samlet månedlig lejepris</h2>
-<p>
-    <span th:text="${stats.monthlyTotal}">0</span>
-    kr.
-</p>
+    <div class="nav-right">
+        <span class="role">Rolle: Forretningsudvikling</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
 
-<a th:href="@{/logout}">Log ud</a>
+<!-- Hovedindhold -->
+<main class="container">
+
+    <h1>Aktuelle udlejninger</h1>
+
+    <!-- De to store KPI-kort øverst -->
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <span class="kpi-title">Udlejede biler lige nu</span>
+            <div class="kpi-number" th:text="${numberOfActiveCars}">3</div>
+        </div>
+
+        <div class="kpi-card">
+            <span class="kpi-title">Samlet pris for nuværende udlejede biler</span>
+            <div class="kpi-number" th:text="${#numbers.formatDecimal(totalPrice, 1, 'POINT', 2, 'COMMA')} + ' kr.'">
+            </div>
+            <span class="kpi-subtitle">Summen af de aktives aftalers månedlige priser</span>
+        </div>
+    </section>
+
+    <!-- Tabel med aktive lejeaftaler -->
+    <section class="table-section">
+        <h2>Aktive lejeaftaler</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Lejeaftale_ID</th>
+                    <th>Bil_Id</th>
+                    <th>Abonnement</th>
+                    <th>Slutdato</th>
+                    <th>Månedlig pris</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="agreement : ${activeAgreements}">
+                    <td th:text="${agreement.id}"></td>
+                    <td th:text="${agreement.carId}"></td>
+                    <td th:text="${agreement.subscriptionType?.displayName}"></td>
+                    <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(activeAgreements)}">
+                    <td colspan="5" class="empty-message">
+                        Der er ingen aktive lejeaftaler lige nu.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
 
 </body>
 </html>

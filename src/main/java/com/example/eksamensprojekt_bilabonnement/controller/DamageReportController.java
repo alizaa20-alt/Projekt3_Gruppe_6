@@ -98,7 +98,6 @@ public class DamageReportController {
 
         damageReportService.createDamage(descriptions, prices, report);
 
-        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(report.getRentalAgreementId());
         carRepository.updateCarStatus(agreement.getCarId(), Status.Værksted);
 
         return "redirect:/damageReports";
