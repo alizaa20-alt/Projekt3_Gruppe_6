@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biler i værksted</title>
+    <link rel="stylesheet" th:href="@{/carsInWorkshop.css}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnement logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/damageReports}">Skadesrapporter</a>
+        <a th:href="@{/carsInWorkShop}" class="active">Biler i værksted</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Skade og udbedring</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
+
+<!-- Main content -->
+<main class="container">
+
+    <div class="page-header">
+        <h1>Biler i værksted</h1>
+        <p>Her kan du se biler, der afventer reparation, og markere dem som færdigreparerede.</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Bil ID</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Nummerplade</th>
+                <th>Status</th>
+                <th>Handling</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="car : ${carsInWorkShop}">
+                <td th:text="${car.id}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.licensePlate}"></td>
+
+                <td>
+                        <span class="status">
+                            I værksted
+                        </span>
+                </td>
+
+                <td>
+                    <form th:action="@{/markCarAsRepaired}" method="post">
+                        <input type="hidden"
+                               name="carId"
+                               th:value="${car.id}">
+
+                        <button type="submit" class="complete-button">
+                            Markér som færdigrepareret
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(cars)}">
+                <td colspan="6" class="empty-message">
+                    Der er ingen biler på værksted lige nu.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>

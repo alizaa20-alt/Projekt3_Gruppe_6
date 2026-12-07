@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS projekt3_gruppe6_db;
+CREATE DATABASE IF NOT EXISTS projekt3_gruppe_6_db;
 
-USE projekt3_gruppe6_db;
+USE projekt3_gruppe_6_db;
 
 CREATE TABLE Customer (
       customer_id INT AUTO_INCREMENT PRIMARY KEY,

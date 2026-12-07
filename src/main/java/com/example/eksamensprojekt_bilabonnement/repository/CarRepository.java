@@ -70,7 +70,6 @@ public class CarRepository {
 
     }
 
-
     public Car getCarById(int carId) {
         String sql = "SELECT * FROM Car WHERE car_id = ?";
 
@@ -101,4 +100,35 @@ public class CarRepository {
 
     }
 
+    public ArrayList<Car> getCarsInWorkShop() {
+        String sql = "SELECT * FROM Car WHERE status = ?";
+        ArrayList<Car> carsInWorkShop = new ArrayList<>();
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, "Værksted");
+            ResultSet resultSet = statement.executeQuery();
+
+            while(resultSet.next()) {
+                Car car = new Car();
+                car.setId(resultSet.getInt("car_id"));
+                car.setLicensePlate(resultSet.getString("license_plate"));
+                car.setVehicle_number(resultSet.getString("vehicle_number"));
+                car.setBrand(resultSet.getString("brand"));
+                car.setModel(resultSet.getString("model"));
+                car.setStatus(Status.valueOf(resultSet.getString("status")));
+                car.setFuelType(FuelType.valueOf(resultSet.getString("fuel_type")));
+                car.setTransmission(Transmission.valueOf(resultSet.getString("transmission")));
+
+                carsInWorkShop.add(car);
+            }
+
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return carsInWorkShop;
+    }
 }
