@@ -36,6 +36,9 @@ public class DamageReportController {
     @Autowired
     DamageRepository damageRepository;
 
+    @Autowired
+    EmployeeRepository employeeRepository;
+
     @GetMapping("/getCreateDamageReport")
     public String showCreateDamageReport(@RequestParam("rentalAgreementId") int rentalAgreementId, Model model, HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
@@ -113,5 +116,32 @@ public class DamageReportController {
 
 
         return "damageReports";
+    }
+
+    @GetMapping("/viewDamageReport")
+    public String viewRentalAgreement(@RequestParam("id") int id, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DAMAGE_REPAIR) {
+            return "redirect:/getLogin";
+        }
+
+        DamageReport damageReport = damageReportRepository.getDamageReportById(id);
+        ArrayList<Damage> damages = damageRepository.getDamagesByDamageReportId(id);
+        Employee createdBy = employeeRepository.getEmployeeById(damageReport.getEmployeeId());
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(damageReport.getRentalAgreementId());
+        Car car = carRepository.getCarById(agreement.getCarId());
+
+        model.addAttribute("damageReport", damageReport);
+        model.addAttribute("damages", damages);
+        model.addAttribute("createdBy", createdBy);
+        model.addAttribute("car", car);
+
+
+        return "viewDamageReport";
     }
 }
