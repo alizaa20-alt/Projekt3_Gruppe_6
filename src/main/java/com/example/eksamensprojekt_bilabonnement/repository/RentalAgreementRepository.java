@@ -96,7 +96,7 @@ public class RentalAgreementRepository {
                 rentalAgreement.setPickupLocationId(resultSet.getInt("pickup_location_id"));
                 rentalAgreement.setReturnLocationId(resultSet.getInt("return_location_id"));
                 rentalAgreement.setSubscriptionType(SubscriptionType.valueOf(resultSet.getString("subscription_type")));
-                rentalAgreement.setPrice(resultSet.getDouble("pricd"));
+                rentalAgreement.setPrice(resultSet.getDouble("price"));
                 rentalAgreement.setStartDate(resultSet.getDate("start_date").toLocalDate());
                 rentalAgreement.setEndDate(resultSet.getDate("end_date").toLocalDate());
             }

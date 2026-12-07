@@ -54,7 +54,7 @@ public class LoginController {
         }
 
         if (employee.getRole() == Role.DAMAGE_REPAIR) {
-            return "redirect:/damageRepair";
+            return "redirect:/damageReports";
         }
 
         if (employee.getRole() == Role.BUSINESS_DEVELOPMENT) {

@@ -1,9 +1,7 @@
 package com.example.eksamensprojekt_bilabonnement.controller;
 
 import com.example.eksamensprojekt_bilabonnement.model.*;
-import com.example.eksamensprojekt_bilabonnement.repository.CarRepository;
-import com.example.eksamensprojekt_bilabonnement.repository.DamageReportRepository;
-import com.example.eksamensprojekt_bilabonnement.repository.RentalAgreementRepository;
+import com.example.eksamensprojekt_bilabonnement.repository.*;
 import com.example.eksamensprojekt_bilabonnement.service.DamageReportService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,8 +30,14 @@ public class DamageReportController {
     @Autowired
     CarRepository carRepository;
 
+    @Autowired
+    CustomerRepository customerRepository;
+
+    @Autowired
+    DamageRepository damageRepository;
+
     @GetMapping("/getCreateDamageReport")
-    public String showCreateDamageReport(Model model, HttpSession session) {
+    public String showCreateDamageReport(@RequestParam("rentalAgreementId") int rentalAgreementId, Model model, HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -44,16 +48,25 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
-        ArrayList<RentalAgreement> expiredAgreementsWithoutReports = damageReportService.getExpiredAgreementsWithoutReports();
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(rentalAgreementId);
+        Car car = carRepository.getCarById(agreement.getCarId());
+        Customer customer = customerRepository.getCustomerById(agreement.getCustomerId());
 
+
+        model.addAttribute("agreement", agreement);
         model.addAttribute("damageReport", new DamageReport());
-        model.addAttribute("expiredAgreements", expiredAgreementsWithoutReports);
+        model.addAttribute("car", car);
+        model.addAttribute("customer", customer);
+        model.addAttribute("today", LocalDate.now());
 
         return "createDamageReport";
     }
 
     @PostMapping("/createDamageReport")
-    public String createDamageReport(@RequestParam int rentalAgreementId, HttpSession session) {
+    public String createDamageReport(@RequestParam int rentalAgreementId,
+                                     @RequestParam(required = false) ArrayList<String> descriptions,
+                                     @RequestParam(required = false) ArrayList<Double> prices,
+                                     HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -69,10 +82,29 @@ public class DamageReportController {
         report.setEmployeeId(employee.getId());
         report.setReportDate(LocalDate.now());
 
-        System.out.println("Valgt lejeaftale ID: " + report.getRentalAgreementId());
+        Double totalPrice = damageReportService.calculateTotalPrice(prices);
+        report.setTotalPrice(totalPrice);
 
-        System.out.println("Valgt ID: " + report.getRentalAgreementId());
-        damageReportRepository.createDamageReport(report);
+        int damageReportId = damageReportRepository.createDamageReport(report);
+
+        if (prices != null && descriptions != null) {
+
+            for (int i = 0; i < descriptions.size(); i++) {
+
+                String description = descriptions.get(i);
+                Double price = prices.get(i);
+
+                if (description != null && !description.isBlank() && price != null) {
+                    Damage damage = new Damage();
+                    damage.setDamageReportId(damageReportId);
+                    damage.setDescription(description);
+                    damage.setPrice(price);
+                    damageRepository.createDamage(damage);
+                }
+
+            }
+
+        }
 
         RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(report.getRentalAgreementId());
         carRepository.updateCarStatus(agreement.getCarId(), Status.Ledig);
@@ -81,7 +113,7 @@ public class DamageReportController {
     }
 
     @GetMapping("/damageReports")
-    public String showDamageReports(HttpSession session) {
+    public String showDamageReports(Model model,HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -92,10 +124,13 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
+        ArrayList<RentalAgreement> expiredAgreementsWithoutReports = damageReportService.getExpiredAgreementsWithoutReports();
+        ArrayList<DamageReport> damageReports = damageReportRepository.getAllDamageRepports();
+
+        model.addAttribute("expiredAgreements", expiredAgreementsWithoutReports);
+        model.addAttribute("damageReports", damageReports);
+
+
         return "damageReports";
     }
-
-
-
 }
-

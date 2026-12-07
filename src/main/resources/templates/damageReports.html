@@ -1,12 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skadesrapporter</title>
+    <link rel="stylesheet" th:href="@{/damageReports.css}">
 </head>
 <body>
 
-<h1>Det virkede!</h1>
+<nav class="navbar">
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/damageReports}" class="active">Skadesrapporter</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Skade og udbedring</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- Afventer kontrol -->
+    <section class="section-block">
+
+        <h1>Afventer kontrol</h1>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Lejeaftale</th>
+                    <th>Bil ID</th>
+                    <th>KundeID</th>
+                    <th>Slutdato</th>
+                    <th>Handling</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="agreement : ${expiredAgreements}">
+
+                    <td th:text="${agreement.id}"></td>
+
+                    <!-- Viser foreløbig bilens ID -->
+                    <td th:text="${agreement.carId}"></td>
+
+                    <!-- Viser foreløbig kundens ID -->
+                    <td th:text="${agreement.customerId}"></td>
+
+                    <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}"></td>
+
+                    <td>
+                        <a th:href="@{/getCreateDamageReport(rentalAgreementId=${agreement.id})}"
+                           class="create-button">
+                            Opret skadesrapport
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(expiredAgreements)}">
+                    <td colspan="5" class="empty-message">
+                        Der er ingen lejeaftaler, der afventer kontrol.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- Oprettede skadesrapporter -->
+    <section class="section-block">
+
+        <h2>Oprettede skadesrapporter</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Rapport</th>
+                    <th>Lejeaftale</th>
+                    <th>Dato</th>
+                    <th>Samlet pris</th>
+                    <th>Handling</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="report : ${damageReports}">
+
+                    <td th:text="${report.id}"></td>
+
+                    <td th:text="${report.rentalAgreementId}"></td>
+
+                    <td th:text="${#temporals.format(report.reportDate, 'dd-MM-yyyy')}"></td>
+
+                    <td th:text="${#numbers.formatDecimal(report.totalPrice, 1, 'POINT', 2, 'COMMA')} + ' kr.'"></td>
+
+                    <td class="actions">
+                        <a th:href="@{/viewDamageReport(id=${report.id})}">Vis</a>
+                        /
+                        <a th:href="@{/editDamageReport(id=${report.id})}">Rediger</a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(damageReports)}">
+                    <td colspan="6" class="empty-message">
+                        Der er ingen oprettede skadesrapporter at vise.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
 
 </body>
 </html>

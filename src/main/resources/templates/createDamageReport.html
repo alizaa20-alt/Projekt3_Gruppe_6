@@ -1,25 +1,21 @@
-
 <!DOCTYPE html>
-<html lang="da" xmlns:th="http://www.thymeleaf.org">
-
+<html lang="da" xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Opret skadesrapport</title>
-
     <link rel="stylesheet" th:href="@{/createDamageReport.css}">
 </head>
-
 <body>
 
+<!-- Navigation (samme som resten af systemet) -->
 <nav class="navbar">
     <div class="logo">
-        <img class="logo"
-             th:src="@{/bilabonnement_Logo.jpg}"
-             alt="Bilabonnements logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
     </div>
 
     <div class="nav-links">
-        <a class="active">Skadesrapporter</a>
+        <a th:href="@{/damageReports}" class="active">Skadesrapporter</a>
     </div>
 
     <div class="nav-right">
@@ -28,56 +24,115 @@
     </div>
 </nav>
 
+<!-- Hovedindhold -->
+<main class="container">
+    <h1>Skadesrapport</h1>
 
-<div class="container">
+    <form th:action="@{/createDamageReport}" method="post">
+        <input type="hidden" name="rentalAgreementId" th:value="${agreement.id}">
 
-    <h1>Opret skadesrapport</h1>
+        <!-- Hvidt hovedkort -->
+        <div class="report-card">
 
-    <form th:action="@{/createDamageReport}"
-          th:object="${damageReport}"
-          method="post">
-
-        <div class="form-container">
-
-            <label for="rentalAgreementId">Vælg lejeaftale</label>
-
-            <select id="rentalAgreementId"
-                    name="rentalAgreementId"
-                    required>
-
-                <option value="0" disabled selected>Vælg lejeaftale</option>
-
-                <option th:each="agreement : ${expiredAgreements}"
-                        th:value="${agreement.id}"
-                        th:text="${'Lejeaftale ' + agreement.id}">
-                </option>
-
-            </select>
-
-            <p class="info-text">
-                Vælg en udløbet lejeaftale, der mangler en skadesrapport.
-            </p>
-
-            <div class="no-damage-section">
-
-                <h3>Er der nogen skader på bilen?</h3>
-
+            <!-- Lyseblå infoboks øverst -->
+            <div class="info-banner">
                 <p>
-                    Hvis bilen ikke har nogen skader, kan du oprette
-                    rapporten uden at tilføje skader.
+                    <span th:text="'Lejeaftale ' + ${agreement.id}">Lejeaftale 100</span>
+                    ·
+                    <span th:text="${customer.first_name + ' ' + customer.last_name}">Testkunde D</span>
                 </p>
+                <p th:text="${car.brand + ' ' + car.model + ' · ' + car.licensePlate}">
+                    Renault Clio · GH 45 678
+                </p>
+                <p>
+                    <span th:text="'Rapportdato: ' + ${#temporals.format(today, 'dd-MM-yyyy')}">Rapportdato: 27-11-2026</span>
+                    ·
+                    <span th:text="'Medarbejder: ' + ${session.employee.username}">Medarbejder: [brugernavn]</span>
+                </p>
+            </div>
 
-                <button type="submit" class="save-button">
-                    Ingen skader – opret rapport
-                </button>
+            <!-- Tabel til skadeslinjer -->
+            <table class="damage-table">
+                <thead>
+                <tr>
+                    <th class="col-desc">Beskrivelse</th>
+                    <th class="col-price">Pris (kr.)</th>
+                </tr>
+                </thead>
 
+                <tbody>
+
+                <tr>
+                    <td>
+                        <input type="text" name="descriptions" placeholder="Beskriv skaden">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices" placeholder="Pris" min="0" step="0.01">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="text" name="descriptions" placeholder="Beskriv skaden">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices" placeholder="Pris" min="0" step="0.01">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="text" name="descriptions" placeholder="Beskriv skaden">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices" placeholder="Pris" min="0" step="0.01">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="text" name="descriptions" placeholder="Beskriv skaden">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices" placeholder="Pris" min="0" step="0.01">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="text" name="descriptions" placeholder="Beskriv skaden">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices" placeholder="Pris" min="0" step="1">
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <!-- Samlet pris til højre -->
+            <div class="total-section">
+                Samlet pris: <span id="total-price">0,00</span> kr.
+            </div>
+
+            <!-- Nederste linje: hjælpetekst til venstre + knapper til højre -->
+            <div class="card-footer">
+                <span class="helper-text">Er der ingen skader, gemmes rapporten uden rækker.</span>
+
+                <div class="footer-buttons">
+                    <a th:href="@{/damageReports}" class="cancel-button">Annuller</a>
+                    <button type="submit" class="submit-button">Gem rapport</button>
+                </div>
             </div>
 
         </div>
-
     </form>
-
-</div>
+</main>
 
 </body>
 </html>
