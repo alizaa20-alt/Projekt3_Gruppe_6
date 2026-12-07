@@ -1,8 +1,10 @@
 package com.example.eksamensprojekt_bilabonnement.service;
 
+import com.example.eksamensprojekt_bilabonnement.model.Damage;
 import com.example.eksamensprojekt_bilabonnement.model.DamageReport;
 import com.example.eksamensprojekt_bilabonnement.model.RentalAgreement;
 import com.example.eksamensprojekt_bilabonnement.repository.DamageReportRepository;
+import com.example.eksamensprojekt_bilabonnement.repository.DamageRepository;
 import com.example.eksamensprojekt_bilabonnement.repository.RentalAgreementRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,9 @@ public class DamageReportService {
 
     @Autowired
     RentalAgreementRepository rentalAgreementRepository;
+
+    @Autowired
+    DamageRepository damageRepository;
 
     public ArrayList<RentalAgreement> getExpiredAgreementsWithoutReports() {
 
@@ -60,5 +65,28 @@ public class DamageReportService {
         }
 
         return totalPrice;
+    }
+
+    public void createDamage(ArrayList<String> descriptions, ArrayList<Double> prices, DamageReport report) {
+        int damageReportId = damageReportRepository.createDamageReport(report);
+
+        if (prices != null && descriptions != null) {
+
+            for (int i = 0; i < descriptions.size(); i++) {
+
+                String description = descriptions.get(i);
+                Double price = prices.get(i);
+
+                if (description != null && !description.isBlank() && price != null) {
+                    Damage damage = new Damage();
+                    damage.setDamageReportId(damageReportId);
+                    damage.setDescription(description);
+                    damage.setPrice(price);
+                    damageRepository.createDamage(damage);
+                }
+
+            }
+
+        }
     }
 }
