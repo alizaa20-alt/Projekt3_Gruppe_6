@@ -1,4 +1,4 @@
-USE projekt3_gruppe6_db;
+USE projekt3_gruppe_6_db;
 
 INSERT INTO Customer
 (first_name, last_name, email, phone_number)
@@ -12,11 +12,11 @@ VALUES
 INSERT INTO Car (license_plate, vehicle_number, brand, model, status, fuel_type, transmission)
 VALUES
     ('AB12345', '1001', 'Fiat', '500C Connect 70HK', 'Ledig', 'Benzin', 'Manuel'),
-    ('CD23456', '1002', 'Fiat', '500 Bellavita Cabriolet', 'Lejet', 'Diesel', 'Manuel'),
+    ('CD23456', '1002', 'Fiat', '500 Bellavita Cabriolet', 'Ledig', 'Diesel', 'Manuel'),
     ('EF34567', '1003', 'Mitsubishi', 'Space Star Invite+', 'Ledig', 'Benzin', 'Manuel'),
-    ('GH45678', '1004', 'Peugeot', '208 Allure+ 100HK', 'Lejet', 'Benzin', 'Manuel'),
+    ('GH45678', '1004', 'Peugeot', '208 Allure+ 100HK', 'Ledig', 'Benzin', 'Manuel'),
     ('IJ56789', '1005', 'Citroen', 'C3 VTR Sport 83HK', 'Ledig', 'Benzin', 'Automat'),
-    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'Værksted', 'Diesel', 'Automat');
+    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'Ledig', 'Diesel', 'Automat');
 
 INSERT INTO Employee (username, password, role) VALUES
     ('dataregistrering', 'test123', 'DATA_ENTRY'),

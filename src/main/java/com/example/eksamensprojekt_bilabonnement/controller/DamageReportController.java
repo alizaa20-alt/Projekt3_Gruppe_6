@@ -98,11 +98,8 @@ public class DamageReportController {
 
         damageReportService.createDamage(descriptions, prices, report);
 
-        boolean hasDamages = descriptions != null && descriptions.stream().anyMatch(description -> description != null && !description.isBlank());
-
-        Status newStatus = hasDamages ? Status.Værksted : Status.Ledig;
-
-        carRepository.updateCarStatus(agreement.getCarId(), newStatus);
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(report.getRentalAgreementId());
+        carRepository.updateCarStatus(agreement.getCarId(), Status.Værksted);
 
         return "redirect:/damageReports";
     }
@@ -154,5 +151,42 @@ public class DamageReportController {
 
 
         return "viewDamageReport";
+    }
+
+    @GetMapping("/carsInWorkShop")
+    public String showCarsInWorkShop(Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DAMAGE_REPAIR) {
+            return "redirect:/getLogin";
+        }
+
+        ArrayList<Car> carsInWorkShop = carRepository.getCarsInWorkShop();
+        model.addAttribute("carsInWorkShop", carsInWorkShop);
+
+        return "carsInWorkShop";
+    }
+
+    @PostMapping("/markCarAsRepaired")
+    public String markCarAsRepaired(@RequestParam("carId") int carId,
+                                    HttpSession session) {
+
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DAMAGE_REPAIR) {
+            return "redirect:/getLogin";
+        }
+
+        carRepository.updateCarStatus(carId, Status.Ledig);
+
+        return "redirect:/carsInWorkShop";
     }
 }

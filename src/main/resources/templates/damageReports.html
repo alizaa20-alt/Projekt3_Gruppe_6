@@ -8,19 +8,23 @@
 </head>
 <body>
 
+<!-- Navigation -->
 <nav class="navbar">
+
     <div class="logo">
-        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnement logo">
     </div>
 
     <div class="nav-links">
-        <a th:href="@{/damageReports}" class="active">Skadesrapporter</a>
+        <a th:href="@{/damageReports}">Skadesrapporter</a>
+        <a th:href="@{/carsInWorkShop}">Biler i værksted</a>
     </div>
 
     <div class="nav-right">
         <span class="role">Rolle: Skade og udbedring</span>
         <a th:href="@{/logout}">Log ud</a>
     </div>
+
 </nav>
 
 <main class="container">
