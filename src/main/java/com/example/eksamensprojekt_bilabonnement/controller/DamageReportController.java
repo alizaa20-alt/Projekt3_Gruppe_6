@@ -80,12 +80,20 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(rentalAgreementId);
+
+        if (agreement.getId() == 0 || agreement.getEndDate() == null || agreement.getEndDate().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Lejeaftalen er ikke afsluttet."
+            );
+        }
+
+        double totalPrice = damageReportService.calculateTotalPrice(descriptions, prices);
+
         DamageReport report = new DamageReport();
         report.setRentalAgreementId(rentalAgreementId);
         report.setEmployeeId(employee.getId());
         report.setReportDate(LocalDate.now());
-
-        Double totalPrice = damageReportService.calculateTotalPrice(prices);
         report.setTotalPrice(totalPrice);
 
         damageReportService.createDamage(descriptions, prices, report);

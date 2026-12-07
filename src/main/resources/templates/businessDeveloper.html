@@ -1,28 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da"
+      xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
-
+    <title>Forretningsudvikling</title>
 </head>
 <body>
-<nav class="navbar">
 
-    <div class="logo">Logo</div>
+<h1>Dashboard – Forretningsudvikling</h1>
 
-    <div class="nav-links">
-        <a th:href="@{/cars}">Biler</a>
-    </div>
+<h2>Aktuelt udlejede biler</h2>
+<p th:text="${stats.activeRentals}">0</p>
 
-    <div class="nav-right">
-        <span class="role">Rolle: Forretningsudvikling</span>
-        <a th:href="@{/logout}">Log ud</a>
-    </div>
+<h2>Samlet månedlig lejepris</h2>
+<p>
+    <span th:text="${stats.monthlyTotal}">0</span>
+    kr.
+</p>
 
-</nav>
-
-<h2>Forretningsudvikling</h2>
+<a th:href="@{/logout}">Log ud</a>
 
 </body>
 </html>

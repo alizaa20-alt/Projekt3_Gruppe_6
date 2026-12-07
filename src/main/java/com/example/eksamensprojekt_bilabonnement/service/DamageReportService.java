@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class DamageReportService {
@@ -52,19 +53,42 @@ public class DamageReportService {
         return expiredAgreementsWithoutReports;
     }
 
-    public Double calculateTotalPrice(ArrayList<Double> prices) {
-        double totalPrice = 0;
+    public double calculateTotalPrice(List<String> descriptions, List<Double> prices) {
 
-        if (prices != null) {
-            for (Double price : prices) {
-
-                if (price != null) {
-                    totalPrice = totalPrice + price;
-                }
-            }
+        if ((descriptions == null || descriptions.isEmpty()) && (prices == null || prices.isEmpty())) {
+            return 0;
         }
 
-        return totalPrice;
+        if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
+            throw new IllegalArgumentException(
+                    "Skadelinjerne er ugyldige."
+            );
+        }
+
+        double total = 0;
+
+        for (int i = 0; i < descriptions.size(); i++) {
+            String description = descriptions.get(i);
+            Double price = prices.get(i);
+
+            boolean hasDescription = description != null && !description.isBlank();
+
+            boolean hasPrice = price != null;
+
+            if (!hasDescription && !hasPrice) {
+                continue;
+            }
+
+            if (!hasDescription || !hasPrice || !Double.isFinite(price) || price < 0) {
+                throw new IllegalArgumentException(
+                        "Hver skade skal have en beskrivelse og en gyldig pris."
+                );
+            }
+
+            total += price;
+        }
+
+        return total;
     }
 
     public void createDamage(ArrayList<String> descriptions, ArrayList<Double> prices, DamageReport report) {
