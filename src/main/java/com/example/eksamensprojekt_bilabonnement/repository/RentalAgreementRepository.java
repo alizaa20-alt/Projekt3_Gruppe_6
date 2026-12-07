@@ -109,35 +109,4 @@ public class RentalAgreementRepository {
 
         return rentalAgreement;
     }
-
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
-
-    public DashboardStats getDashboardStats() {
-
-        String sql = """
-        SELECT
-            COUNT(*) AS active_rentals,
-            COALESCE(SUM(ra.price), 0) AS monthly_total
-        FROM Rental_agreement ra
-        JOIN Car c ON ra.car_id = c.car_id
-        WHERE ra.start_date <= CURRENT_DATE()
-          AND ra.end_date >= CURRENT_DATE()
-          AND c.status = 'Lejet'
-          AND NOT EXISTS (
-              SELECT 1
-              FROM Damage_report dr
-              WHERE dr.rental_agreement_id =
-                    ra.rental_agreement_id
-          )
-        """;
-
-        return jdbcTemplate.queryForObject(
-                sql,
-                (rs, rowNum) -> new DashboardStats(
-                        rs.getInt("active_rentals"),
-                        rs.getBigDecimal("monthly_total")
-                )
-        );
-    }
 }

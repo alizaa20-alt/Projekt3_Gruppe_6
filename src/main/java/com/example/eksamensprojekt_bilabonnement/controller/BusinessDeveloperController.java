@@ -1,5 +1,7 @@
 package com.example.eksamensprojekt_bilabonnement.controller;
 
+import com.example.eksamensprojekt_bilabonnement.model.RentalAgreement;
+import com.example.eksamensprojekt_bilabonnement.service.RentalAgreementService;
 import org.springframework.ui.Model;
 import com.example.eksamensprojekt_bilabonnement.model.DashboardStats;
 import com.example.eksamensprojekt_bilabonnement.model.Employee;
@@ -10,11 +12,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.ArrayList;
+
 @Controller
 public class BusinessDeveloperController {
 
     @Autowired
-    private RentalAgreementRepository rentalAgreementRepository;
+    private RentalAgreementService rentalAgreementService;
 
     @GetMapping("/businessDeveloper")
     public String showBusinessDeveloper(HttpSession session, Model model) {
@@ -24,9 +28,19 @@ public class BusinessDeveloperController {
             return "redirect:/getLogin";
         }
 
-        DashboardStats stats = rentalAgreementRepository.getDashboardStats();
+        ArrayList<RentalAgreement> activeAgreements = rentalAgreementService.getActiveRentalAgreements();
 
-        model.addAttribute("stats", stats);
+        int numberOfActiveCars = activeAgreements.size();
+
+        double totalPrice = 0;
+
+        for (RentalAgreement agreement : activeAgreements) {
+            totalPrice = totalPrice + agreement.getPrice();
+        }
+
+        model.addAttribute("numberOfActiveCars", numberOfActiveCars);
+        model.addAttribute("totalPrice", totalPrice);
+        model.addAttribute("activeAgreements", activeAgreements);
 
         return "businessDeveloper";
     }

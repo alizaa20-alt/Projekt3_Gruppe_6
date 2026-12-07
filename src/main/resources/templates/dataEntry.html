@@ -58,7 +58,7 @@
             <thead>
             <tr>
                 <th>ID</th>
-                <th>KundeID</th>
+                <th>Kunde ID</th>
                 <th>Bil ID</th>
                 <th>Abonnement</th>
                 <th>Startdato</th>
@@ -79,9 +79,9 @@
 
                 <td th:text="${agreement.subscriptionType.displayName}"></td>
 
-                <td th:text="${agreement.startDate}"></td>
+                <td th:text="${#temporals.format(agreement.startDate, 'dd-MM-yyyy')}">01-10-2026</td>
 
-                <td th:text="${agreement.endDate}"></td>
+                <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}">01-10-2026</td>
 
                 <td class="actions">
 

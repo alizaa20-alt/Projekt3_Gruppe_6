@@ -1,0 +1,201 @@
+/* Generel styling (samme som resten af systemet) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202b36;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    height: 70px;
+    background-color: #15324f;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.logo img {
+    height: 62px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 24px 5px;
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+}
+
+nav a:hover {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.role {
+    background-color: #294d70;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+}
+
+/* Hovedindhold */
+.container {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 22px 0;
+    color: #202b36;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 16px 0;
+    color: #202b36;
+}
+
+/* De to KPI-kort øverst */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 36px;
+}
+
+.kpi-card {
+    background-color: #ffffff;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.kpi-title {
+    display: block;
+    font-size: 14px;
+    color: #4a5968;
+    margin-bottom: 14px;
+}
+
+.kpi-number {
+    font-size: 40px;
+    font-weight: bold;
+    color: #15324f;
+    line-height: 1.1;
+}
+
+.kpi-subtitle {
+    display: block;
+    font-size: 13px;
+    color: #687786;
+    margin-top: 12px;
+}
+
+/* Tabel */
+.table-container {
+    background-color: #ffffff;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #e6edf7;
+    color: #183653;
+}
+
+th {
+    text-align: left;
+    padding: 14px 18px;
+    font-weight: bold;
+}
+
+td {
+    padding: 15px 18px;
+    border-top: 1px solid #dce3eb;
+}
+
+tbody tr:hover {
+    background-color: #f7f9fc;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 22px;
+    color: #687786;
+}
+
+/* Mindre skærme */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-right {
+        margin-left: 0;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 750px;
+    }
+}
