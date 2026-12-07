@@ -85,26 +85,7 @@ public class DamageReportController {
         Double totalPrice = damageReportService.calculateTotalPrice(prices);
         report.setTotalPrice(totalPrice);
 
-        int damageReportId = damageReportRepository.createDamageReport(report);
-
-        if (prices != null && descriptions != null) {
-
-            for (int i = 0; i < descriptions.size(); i++) {
-
-                String description = descriptions.get(i);
-                Double price = prices.get(i);
-
-                if (description != null && !description.isBlank() && price != null) {
-                    Damage damage = new Damage();
-                    damage.setDamageReportId(damageReportId);
-                    damage.setDescription(description);
-                    damage.setPrice(price);
-                    damageRepository.createDamage(damage);
-                }
-
-            }
-
-        }
+        damageReportService.createDamage(descriptions, prices, report);
 
         RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(report.getRentalAgreementId());
         carRepository.updateCarStatus(agreement.getCarId(), Status.Ledig);
