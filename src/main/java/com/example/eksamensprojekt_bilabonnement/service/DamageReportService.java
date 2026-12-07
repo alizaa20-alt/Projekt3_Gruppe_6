@@ -46,4 +46,19 @@ public class DamageReportService {
 
         return expiredAgreementsWithoutReports;
     }
+
+    public Double calculateTotalPrice(ArrayList<Double> prices) {
+        double totalPrice = 0;
+
+        if (prices != null) {
+            for (Double price : prices) {
+
+                if (price != null) {
+                    totalPrice = totalPrice + price;
+                }
+            }
+        }
+
+        return totalPrice;
+    }
 }

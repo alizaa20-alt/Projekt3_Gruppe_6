@@ -14,12 +14,12 @@ public class DamageReportRepository {
     @Autowired
     DataSource dataSource;
 
-    public void createDamageReport(DamageReport report) {
+    public int createDamageReport(DamageReport report) {
         String sql = "INSERT INTO Damage_report(rental_agreement_id, report_date, employee_id, total_price)" +
                 "VALUES(?, ?, ?, ?)";
 
         try(Connection connection = dataSource.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             statement.setInt(1, report.getRentalAgreementId());
             statement.setDate(2, Date.valueOf(report.getReportDate()));
@@ -28,9 +28,16 @@ public class DamageReportRepository {
 
             statement.executeUpdate();
 
+            ResultSet resultSet = statement.getGeneratedKeys();
+            if (resultSet.next()) {
+                return resultSet.getInt(1);
+            }
+
         }catch (SQLException e) {
             e.printStackTrace();
         }
+
+        return 0;
 
     }
 
