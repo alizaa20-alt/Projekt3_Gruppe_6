@@ -80,24 +80,23 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
-        DamageReport report = new DamageReport();
-        report.setRentalAgreementId(rentalAgreementId);
-        report.setEmployeeId(employee.getId());
-        report.setReportDate(LocalDate.now());
-
-        double totalPrice = damageReportService.calculateTotalPrice(descriptions, prices);
-
-        report.setTotalPrice(totalPrice);
-
-        damageReportService.createDamage(descriptions, prices, report);
-
-        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(report.getRentalAgreementId());
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(rentalAgreementId);
 
         if (agreement.getId() == 0 || agreement.getEndDate() == null || agreement.getEndDate().isAfter(LocalDate.now())) {
             throw new IllegalArgumentException(
                     "Lejeaftalen er ikke afsluttet."
             );
         }
+
+        double totalPrice = damageReportService.calculateTotalPrice(descriptions, prices);
+
+        DamageReport report = new DamageReport();
+        report.setRentalAgreementId(rentalAgreementId);
+        report.setEmployeeId(employee.getId());
+        report.setReportDate(LocalDate.now());
+        report.setTotalPrice(totalPrice);
+
+        damageReportService.createDamage(descriptions, prices, report);
 
         boolean hasDamages = descriptions != null && descriptions.stream().anyMatch(description -> description != null && !description.isBlank());
 
