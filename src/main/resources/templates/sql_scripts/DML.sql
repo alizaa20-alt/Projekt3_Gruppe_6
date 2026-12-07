@@ -22,7 +22,7 @@ INSERT INTO Employee (username, password, role) VALUES
     ('dataregistrering', 'test123', 'DATA_ENTRY'),
     ('mekaniker', 'test123', 'DAMAGE_REPAIR'),
     ('forretningsudvikler', 'test123', 'BUSINESS_DEVELOPMENT'),
-    ('demo,' 'demo' 'DATA_ENTRY');
+    ('demo', 'demo', 'DATA_ENTRY');
 
 INSERT INTO Location (city, street_name, street_number) VALUES
     ("Amager", "Løjtegårdsvej", 153),
@@ -32,4 +32,4 @@ INSERT INTO Location (city, street_name, street_number) VALUES
     ("Esbjerg", "Spangsbjerg Møllevej",99);
 
 INSERT INTO Rental_agreement (employee_id, car_id, customer_id, pickup_location_id, return_location_id, subscription_type, price, start_date, end_date) VALUES
-    (1, 2, 1, 1, 1,'BASIC',3499.00,DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),DATE_ADD(DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),INTERVAL 6 MONTH);
+    (1, 2, 1, 1, 1,'BASIC',3499.00,DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),DATE_ADD(DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),INTERVAL 6 MONTH));
