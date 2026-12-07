@@ -15,15 +15,15 @@ public class EmployeeService {
         if (username == null || username.isBlank()) {
             errors.put("username", "Du skal udfylde brugernavn.");
 
-        } else if(username.length() > 50 || username.length() < 5) {
-            errors.put("username", "Brugernavn må maksimalt indeholde 50 tegn og minimum 8 tegn.");
+        } else if(username.length() > 50) {
+            errors.put("username", "Brugernavn må maksimalt indeholde 50 tegn.");
         }
 
         if (password == null || password.isBlank()) {
             errors.put("password", "Du skal udfylde adgangskode.");
 
-        }else if(password.length() > 50 || password.length() < 5) {
-            errors.put("password", "Adgangskode må makismalt indeholde 50 tegn og minimum 8 tegn.");
+        }else if(password.length() > 50) {
+            errors.put("password", "Adgangskode må maksimalt indeholde 50 tegn.");
         }
 
         return errors;

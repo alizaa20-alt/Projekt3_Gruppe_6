@@ -17,24 +17,30 @@ public class DamageRepository {
     @Autowired
     DataSource dataSource;
 
+
     public void createDamage(Damage damage) {
-        String sql = "INSERT INTO Damage(damage_id, description, price, damage_report_id)" +
-                "VALUES (?, ?, ?, ?)";
 
-        try(Connection connection = dataSource.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        String sql = """
+            INSERT INTO Damage (description, price,damage_report_id)
+            VALUES (?, ?, ?)
+            """;
 
-            statement.setInt(1, damage.getDamage_id());
-            statement.setString(2, damage.getDescription());
-            statement.setDouble(3, damage.getPrice());
-            statement.setInt(4, damage.getDamageReportId());
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, damage.getDescription());
+            statement.setDouble(2, damage.getPrice());
+            statement.setInt(3, damage.getDamageReportId());
+
             statement.executeUpdate();
 
-        }catch(SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Kunne ikke gemme skaden i databasen.", e
+            );
         }
-
     }
+
 
     public ArrayList<Damage> getDamagesByDamageReportId(int id) {
         String sql = "SELECT * FROM Damage WHERE damage_report_id = ?";
