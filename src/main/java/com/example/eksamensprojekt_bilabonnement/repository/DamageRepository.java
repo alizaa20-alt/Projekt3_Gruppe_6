@@ -41,8 +41,10 @@ public class DamageRepository {
         ArrayList<Damage> damages = new ArrayList<>();
 
         try(Connection connection = dataSource.getConnection();
-        PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery()) {
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
                 Damage damage = new Damage(

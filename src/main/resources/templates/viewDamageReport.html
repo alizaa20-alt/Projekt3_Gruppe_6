@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skadesrapport</title>
+
+    <link rel="stylesheet" th:href="@{/viewDamageReport.css}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnement logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/damageReports}" class="active">Skadesrapporter</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Skade og udbedring</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
+
+
+<!-- Hovedindhold -->
+<div class="container">
+
+    <h1>Skadesrapport
+        <span th:text="${damageReport.id}"></span>
+    </h1>
+
+    <!-- Oplysninger om skadesrapporten -->
+    <div class="details-card">
+
+        <table class="details-table">
+
+            <tr>
+                <th>Skadesrapport ID</th>
+                <td th:text="${damageReport.id}"></td>
+            </tr>
+
+            <tr>
+                <th>Lejeaftale ID</th>
+                <td th:text="${damageReport.rentalAgreementId}"></td>
+            </tr>
+
+            <tr>
+                <th>Bil</th>
+                <td th:text="${car.model + ' ' + car.brand + ' - ' + car.licensePlate}"></td>
+            </tr>
+
+            <tr>
+                <th>Medarbejder</th>
+                <td th:text="${createdBy.username}"></td>
+            </tr>
+
+            <tr>
+                <th>Rapportdato</th>
+                <td th:text="${#temporals.format(damageReport.reportDate, 'dd-MM-yyyy')}"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- Registrerede skader -->
+    <h2>Registrerede skader</h2>
+
+    <div class="details-card">
+
+        <table class="damage-table">
+
+            <thead>
+            <tr>
+                <th>Skadebeskrivelse</th>
+                <th>Pris</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="damage : ${damages}">
+
+                <td th:text="${damage.description}"></td>
+
+                <td>
+                    <span th:text="${#numbers.formatDecimal(damage.price, 1, 'POINT', 2, 'COMMA')}"></span>
+                    kr.
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(damages)}">
+                <td colspan="2">Der er ikke registreret nogen skader.</td>
+            </tr>
+
+            </tbody>
+
+            <tfoot>
+            <tr>
+                <th>Total pris</th>
+                <th>
+                    <span th:text="${#numbers.formatDecimal(damageReport.totalPrice, 1, 'POINT', 2, 'COMMA')}"></span>
+                    kr.
+                </th>
+            </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+
+    <!-- Knapper -->
+    <div class="bottom-actions">
+
+        <a th:href="@{/damageReports}" class="back-button">
+            Tilbage
+        </a>
+
+        <a th:href="@{/editDamageReport/{id}(id=${damageReport.id})}"
+           class="edit-button">
+            Rediger
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

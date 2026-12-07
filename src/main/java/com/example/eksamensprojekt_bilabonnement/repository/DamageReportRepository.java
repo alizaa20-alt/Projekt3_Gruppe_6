@@ -69,5 +69,32 @@ public class DamageReportRepository {
         return damageReports;
     }
 
+    public DamageReport getDamageReportById(int id) {
+        String sql = "SELECT * FROM Damage_report WHERE damage_report_id = ?";
+
+        DamageReport damageReport = new DamageReport();
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, id);
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                damageReport.setId(resultSet.getInt("damage_report_id"));
+                damageReport.setRentalAgreementId(resultSet.getInt("rental_agreement_id"));
+                damageReport.setReportDate(resultSet.getDate("report_date").toLocalDate());
+                damageReport.setEmployeeId(resultSet.getInt("employee_id"));
+                damageReport.setTotalPrice(resultSet.getDouble("total_price"));
+            }
+
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return damageReport;
+    }
+
 
 }
