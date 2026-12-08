@@ -22,13 +22,14 @@ body {
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    padding: 0;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 15px;
 }
 
 .logo img {
-    height: 62px;
+    height: 45px;
     width: auto;
     object-fit: contain;
 }

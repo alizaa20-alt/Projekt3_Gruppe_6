@@ -36,11 +36,11 @@ public class CarRepository {
                         resultSet.getString("vehicle_number"),
                         resultSet.getString("brand"),
                         resultSet.getString("model"),
-                        Status.valueOf(resultSet.getString("status")),
                         FuelType.valueOf(resultSet.getString("fuel_type")),
-                        Transmission.valueOf(resultSet.getString("transmission"))
+                        Transmission.valueOf(resultSet.getString("transmission")),
+                        Status.valueOf(resultSet.getString("status"))
 
-                );
+                    );
 
                 cars.add(car);
             }
@@ -130,5 +130,36 @@ public class CarRepository {
         }
 
         return carsInWorkShop;
+    }
+
+    public ArrayList<Car> getAllCars() {
+        String sql = "SELECT * FROM Car";
+
+        ArrayList<Car> allCars = new ArrayList<>();
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+        ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                Car car = new Car(
+                        resultSet.getInt("car_id"),
+                        resultSet.getString("license_plate"),
+                        resultSet.getString("vehicle_number"),
+                        resultSet.getString("brand"),
+                        resultSet.getString("model"),
+                        FuelType.valueOf(resultSet.getString("fuel_type")),
+                        Transmission.valueOf(resultSet.getString("transmission")),
+                        Status.valueOf(resultSet.getString("status"))
+                );
+
+                allCars.add(car);
+            }
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+        return allCars;
     }
 }

@@ -6,20 +6,22 @@ public class Car {
     private String vehicleNumber;
     private String brand;
     private String model;
-    private Status status;
     private FuelType fuelType;
     private Transmission transmission;
+    private Status status;
+
 
     public Car(int id, String licensePlate, String vehicleNumber, String brand,
-               String model, Status status, FuelType fuelType, Transmission transmission) {
+               String model, FuelType fuelType, Transmission transmission, Status status) {
         this.id = id;
         this.licensePlate = licensePlate;
         this.vehicleNumber = vehicleNumber;
         this.brand = brand;
         this.model = model;
-        this.status = status;
         this.fuelType = fuelType;
         this.transmission = transmission;
+        this.status = status;
+
     }
 
     public Car() {}
