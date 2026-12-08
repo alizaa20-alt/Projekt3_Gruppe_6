@@ -29,7 +29,7 @@ body {
 }
 
 .logo img {
-    height: 65px;
+    height: 45px;
     width: auto;
     object-fit: contain;
 }
@@ -101,41 +101,38 @@ nav a:hover {
     font-size: 15px;
 }
 
-/* Table */
+/* Tabel */
 .table-container {
     background-color: white;
     border: 1px solid #d5dee8;
-    border-radius: 8px;
-    padding: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    overflow-x: auto;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    font-size: 14px;
 }
 
 thead {
     background-color: #e6edf7;
+    color: #183653;
 }
 
 th {
-    color: #15324f;
-    font-weight: 600;
-    padding: 16px 14px;
-    font-size: 14px;
+    text-align: left;
+    padding: 13px 15px;
+    font-weight: bold;
 }
 
 td {
-    padding: 16px 14px;
-    border-bottom: 1px solid #e5e8ed;
-    font-size: 14px;
+    padding: 13px 15px;
+    border-top: 1px solid #dce3eb;
 }
 
 tbody tr:hover {
-    background-color: #f8faff;
+    background-color: #f7f9fc;
 }
 
 /* Status */

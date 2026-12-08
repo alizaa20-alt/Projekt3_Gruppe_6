@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biler</title>
+
+    <link rel="stylesheet" th:href="@{/cars.css}">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Logo">
+    </div>
+
+    <div class="nav-links">
+        <th:block th:if="${role.name() == 'DATA_ENTRY'}">
+            <a th:href="@{/rentalAgreements}">Lejeaftaler</a>
+            <a th:href="@{/customers}">Kunder</a>
+            <a th:href="@{/cars}" class="active">Biler</a>
+        </th:block>
+
+        <!-- Forretningsudvikling -->
+        <th:block th:if="${role.name() == 'BUSINESS_DEVELOPMENT'}">
+            <a th:href="@{/businessDeveloper}">Dashboard</a>
+            <a th:href="@{/cars}" class="active">Biler</a>
+        </th:block>
+    </div>
+
+    <div class="nav-right">
+        <span class="role"
+              th:text="${role.name() == 'DATA_ENTRY' ? 'Rolle: Dataregistrering' : 'Rolle: Forretningsudvikling'}">
+        </span>
+
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
+
+<!-- Main content -->
+<div class="container">
+
+    <!-- Overskrift og opret-knap -->
+    <div class="page-header">
+
+        <div class="page-title">
+
+            <div class="page-heading">
+                <h1>Biler</h1>
+                <p>Her kan du se en oversigt over alle registrerede biler og deres status.</p>
+            </div>
+
+            <!-- Kun Dataregistrering kan oprette biler -->
+            <a th:if="${role.name() == 'DATA_ENTRY'}"
+               th:href="@{/createCar}"
+               class="add-button">
+                + Opret bil
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Biloversigt -->
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Nummerplade</th>
+                <th>Vognnummer</th>
+                <th>Brændstof</th>
+                <th>Gearkasse</th>
+                <th>Status</th>
+
+                <!-- Kun Dataregistrering kan se handlinger -->
+                <th th:if="${role.name() == 'DATA_ENTRY'}">
+                    Handlinger
+                </th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="car : ${cars}">
+
+                <td th:text="${car.brand}"></td>
+
+                <td th:text="${car.model}"></td>
+
+                <td th:text="${car.licensePlate}"></td>
+
+                <td th:text="${car.vehicleNumber}"></td>
+
+                <td th:text="${car.fuelType}"></td>
+
+                <td th:text="${car.transmission}"></td>
+
+                <td>
+                    <span class="status"
+                          th:classappend="${car.status.name() == 'Ledig' ? ' status-ledig' :
+                                           car.status.name() == 'Lejet' ? ' status-lejet' :
+                                           ' status-værksted'}"
+                          th:text="${car.status}">
+                    </span>
+                </td>
+
+                <!-- Kun Dataregistrering kan redigere -->
+                <td th:if="${role.name() == 'DATA_ENTRY'}">
+
+                    <a th:href="@{/editCar/{id}(id=${car.id})}"
+                       class="edit-link">
+                        Rediger
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <!-- Hvis der ikke findes biler -->
+            <tr th:if="${#lists.isEmpty(cars)}">
+                <td colspan="6" class="empty-message">
+                    Der er ingen biler registreret.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
