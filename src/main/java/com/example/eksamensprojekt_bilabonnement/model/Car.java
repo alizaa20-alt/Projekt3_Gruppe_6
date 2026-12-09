@@ -21,7 +21,17 @@ public class Car {
         this.fuelType = fuelType;
         this.transmission = transmission;
         this.status = status;
+    }
 
+    public Car(String licensePlate, String vehicleNumber, String brand,
+               String model, FuelType fuelType, Transmission transmission, Status status) {
+        this.licensePlate = licensePlate;
+        this.vehicleNumber = vehicleNumber;
+        this.brand = brand;
+        this.model = model;
+        this.fuelType = fuelType;
+        this.transmission = transmission;
+        this.status = status;
     }
 
     public Car() {}
