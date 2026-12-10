@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biler</title>
 
-    <link rel="stylesheet" th:href="@{/cars.css}">
+    <link rel="stylesheet" th:href="@{/dataEntry.css}">
 </head>
 <body>
 
 <nav class="navbar">
 
     <div class="logo">
-        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements Logo">
     </div>
 
     <div class="nav-links">
@@ -65,6 +65,7 @@
 
             <thead>
             <tr>
+                <th>ID</th>
                 <th>Mærke</th>
                 <th>Model</th>
                 <th>Nummerplade</th>
@@ -74,7 +75,7 @@
                 <th>Status</th>
 
                 <th th:if="${role.name() == 'DATA_ENTRY'}">
-                    Handlinger
+                    Handling
                 </th>
             </tr>
             </thead>
@@ -82,6 +83,8 @@
             <tbody>
 
             <tr th:each="car : ${cars}">
+
+                <td th:text="${car.id}"></td>
 
                 <td th:text="${car.brand}"></td>
 
@@ -106,7 +109,7 @@
 
                 <td th:if="${role.name() == 'DATA_ENTRY'}">
 
-                    <a th:href="@{/editCar/{id}(id=${car.id})}"
+                    <a th:href="@{/editCar(id=${car.id})}"
                        class="edit-link">
                         Rediger
                     </a>

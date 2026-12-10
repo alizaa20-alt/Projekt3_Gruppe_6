@@ -184,4 +184,48 @@ public class CarRepository {
             e.printStackTrace();
         }
     }
+
+    public void editCar(Car editedCar) {
+        String sql = "UPDATE Car SET license_plate = ?, vehicle_number = ?, brand = ?," +
+                     "model = ?, fuel_type = ?, transmission = ? WHERE car_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, editedCar.getLicensePlate());
+            statement.setString(2, editedCar.getVehicleNumber());
+            statement.setString(3, editedCar.getBrand());
+            statement.setString(4, editedCar.getModel());
+            statement.setString(5, editedCar.getFuelType().name());
+            statement.setString(6, editedCar.getTransmission().name());
+            statement.setInt(7, editedCar.getId());
+
+            statement.executeUpdate();
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public boolean carExists(String licensePlate, String vehicleNumber, int carId) {
+        String sql = "SELECT * FROM Car WHERE (license_plate = ? OR vehicle_number = ?) " +
+                    "AND car_id != ?";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, licensePlate);
+            statement.setString(2, vehicleNumber);
+            statement.setInt(3, carId);
+
+            ResultSet resultSet = statement.executeQuery();
+            return resultSet.next();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
 }

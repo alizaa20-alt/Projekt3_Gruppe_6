@@ -12,24 +12,23 @@
 
 <body>
 
-<!-- Navigation -->
 <nav class="navbar">
+
     <div class="logo">
-        <img class="logo"
-             th:src="@{/bilabonnement_Logo.jpg}"
-             alt="Bilabonnements logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
     </div>
 
     <div class="nav-links">
-        <a class="active">Lejeaftaler</a>
-        <a>Kunder</a>
-        <a>Biler</a>
+        <a th:href="@{/rentalAgreements}" class="active">Lejeaftaler</a>
+        <a th:href="@{/customers}">Kunder</a>
+        <a th:href="@{/cars}">Biler</a>
     </div>
 
     <div class="nav-right">
         <span class="role">Rolle: Dataregistrering</span>
         <a th:href="@{/logout}">Log ud</a>
     </div>
+
 </nav>
 
 <main class="container">
