@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biler</title>
+
+    <link rel="stylesheet" th:href="@{/dataEntry.css}">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/rentalAgreements}">Lejeaftaler</a>
+        <a th:href="@{/customers}" class="active">Kunder</a>
+        <a th:href="@{/cars}">Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Dataregistrering</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            <div class="page-heading">
+                <h1>Kunder</h1>
+                <p>Her kan du se en oversigt over alle registrerede kunder.</p>
+            </div>
+
+            <a
+               th:href="@{/createCustomer}"
+               class="add-button">
+                + Opret kunde
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fornavn</th>
+                <th>Efternavn</th>
+                <th>Email</th>
+                <th>Telefonnummer</th>
+                <th>Handling</th>
+
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="customer : ${customers}">
+
+                <td th:text="${customer.id}"></td>
+
+                <td th:text="${customer.first_name}"></td>
+
+                <td th:text="${customer.last_name}"></td>
+
+                <td th:text="${customer.email}"></td>
+
+                <td th:text="${customer.phone_number}"></td>
+
+                <td>
+
+                    <a th:href="@{/editCustomer(id=${customer.id})}"
+                       class="edit-link">
+                        Rediger
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(customers)}">
+                <td colspan="6" class="empty-message">
+                    Der er ingen kunder registreret.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biler</title>
 
-    <link rel="stylesheet" th:href="@{/cars.css}">
+    <link rel="stylesheet" th:href="@{/dataEntry.css}">
 </head>
 <body>
 
 <nav class="navbar">
 
     <div class="logo">
-        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements Logo">
     </div>
 
     <div class="nav-links">
@@ -75,7 +75,7 @@
                 <th>Status</th>
 
                 <th th:if="${role.name() == 'DATA_ENTRY'}">
-                    Handlinger
+                    Handling
                 </th>
             </tr>
             </thead>

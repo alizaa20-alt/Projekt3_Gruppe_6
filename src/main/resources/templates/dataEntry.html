@@ -14,9 +14,7 @@
 <nav class="navbar">
 
     <div class="logo">
-        <img class="logo"
-             th:src="@{/bilabonnement_Logo.jpg}"
-             alt="Bilabonnements logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
     </div>
 
     <div class="nav-links">
@@ -36,11 +34,17 @@
 
     <div class="page-header">
 
-        <h1>Lejeaftaler</h1>
+        <div class="page-title">
 
-        <a th:href="@{/getCreateForm}" class="create-button">
-            + Opret lejeaftale
-        </a>
+            <div class="page-heading">
+                <h1>Lejeaftaler</h1>
+                <p>Her kan du se en oversigt over alle oprettede lejeaftaler.</p>
+            </div>
+
+            <a th:href="@{/getCreateForm}" class="add-button">
+                + Opret lejeaftale
+            </a>
+        </div>
 
     </div>
 
@@ -76,13 +80,13 @@
 
                 <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}">01-10-2026</td>
 
-                <td class="actions">
+                <td class="edit-link">
 
                     <a th:href="@{/viewRentalAgreement(id=${agreement.id})}">
                         Vis
                     </a>
 
-                    ·
+                    /
 
                     <a th:href="@{/editRentalAgreement(id=${agreement.id})}">
                         Rediger
