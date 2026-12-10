@@ -88,4 +88,51 @@ public class CarController {
 
         return "redirect:/cars";
     }
+
+    @GetMapping("/editCar")
+    public String showEditCar(@RequestParam("id") int carId, Model model, HttpSession session) {
+
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/cars";
+        }
+
+        Car car = carRepository.getCarById(carId);
+        model.addAttribute("car", car);
+        model.addAttribute("fuelTypes", FuelType.values());
+        model.addAttribute("transmissions", Transmission.values());
+
+        return "editCar";
+    }
+
+    @PostMapping("/editCar")
+    public String editCar(@ModelAttribute Car car, HttpSession session, Model model) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/cars";
+        }
+
+        Map<String, String> errors = carService.validateCar(car);
+        if (!errors.isEmpty()) {
+            model.addAttribute("errors", errors);
+            model.addAttribute("fuelTypes", FuelType.values());
+            model.addAttribute("transmissions", Transmission.values());
+            model.addAttribute("car", car);
+            return "editCar";
+        }
+
+        carRepository.editCar(car);
+
+        return "redirect:/cars";
+    }
 }

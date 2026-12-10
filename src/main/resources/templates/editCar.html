@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opret bil</title>
+    <link rel="stylesheet" th:href="@{/createCar.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/rentalAgreements}">Lejeaftaler</a>
+        <a th:href="@{/customers}">Kunder</a>
+        <a th:href="@{/cars}" class="active">Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Dataregistrering</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="form-wrapper">
+        <h1>Rediger bil</h1>
+
+        <form class="car-form" th:action="@{/editCar}" th:object="${car}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="brand">Mærke</label>
+                <input type="text" id="brand" th:field="*{brand}" required>
+
+                <p th:if="${errors != null and errors.containsKey('brand')}"
+                   th:text="${errors.get('brand')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="model">Model</label>
+                <input type="text" id="model" th:field="*{model}" required>
+
+                <p th:if="${errors != null and errors.containsKey('model')}"
+                   th:text="${errors.get('model')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="licensePlate">Nummerplade</label>
+                <input type="text" id="licensePlate" th:field="*{licensePlate}" required>
+
+                <p th:if="${errors != null and errors.containsKey('licensePlate')}"
+                   th:text="${errors.get('licensePlate')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="vehicleNumber">Vognnummer</label>
+                <input type="text" id="vehicleNumber" th:field="*{vehicleNumber}" required>
+
+                <p th:if="${errors != null and errors.containsKey('vehicleNumber')}"
+                   th:text="${errors.get('vehicleNumber')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="fuelType">Brændstoftype</label>
+                <select id="fuelType" th:field="*{fuelType}" required>
+                    <option th:each="fuel : ${fuelTypes}"
+                            th:value="${fuel}"
+                            th:text="${fuel}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="transmission">Gearkasse</label>
+                <select id="transmission" th:field="*{transmission}" required>
+                    <option th:each="trans : ${transmissions}"
+                            th:value="${trans}"
+                            th:text="${trans}">
+                    </option>
+                </select>
+            </div>
+
+            <p class="helper-text">Alle felter skal udfyldes. Nummerplade og vognnummer skal være unikke.</p>
+
+            <div class="form-buttons">
+                <a th:href="@{/cars}" class="cancel-button">Annuller</a>
+                <button type="submit" class="submit-button">Gem ændringer</button>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

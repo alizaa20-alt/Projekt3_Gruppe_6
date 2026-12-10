@@ -1,6 +1,8 @@
 package com.example.eksamensprojekt_bilabonnement.service;
 
 import com.example.eksamensprojekt_bilabonnement.model.Car;
+import com.example.eksamensprojekt_bilabonnement.repository.CarRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -8,6 +10,9 @@ import java.util.Map;
 
 @Service
 public class CarService {
+
+    @Autowired
+    CarRepository carRepository;
 
     public Map<String, String> validateCar(Car car) {
         Map<String, String> errors = new HashMap<>();
@@ -27,6 +32,10 @@ public class CarService {
 
         if (car.getModel() == null || car.getModel().length() > 50) {
             errors.put("model", "Model må maksimalt indeholde 50 tegn.");
+        }
+
+        if (carRepository.carExists(car.getLicensePlate(), car.getVehicleNumber(), car.getId())) {
+            errors.put("licensePlate", "Nummerplade eller vognnummer er allerede i brug.");
         }
 
         return errors;

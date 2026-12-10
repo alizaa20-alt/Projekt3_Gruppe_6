@@ -65,6 +65,7 @@
 
             <thead>
             <tr>
+                <th>ID</th>
                 <th>Mærke</th>
                 <th>Model</th>
                 <th>Nummerplade</th>
@@ -82,6 +83,8 @@
             <tbody>
 
             <tr th:each="car : ${cars}">
+
+                <td th:text="${car.id}"></td>
 
                 <td th:text="${car.brand}"></td>
 
@@ -106,7 +109,7 @@
 
                 <td th:if="${role.name() == 'DATA_ENTRY'}">
 
-                    <a th:href="@{/editCar/{id}(id=${car.id})}"
+                    <a th:href="@{/editCar(id=${car.id})}"
                        class="edit-link">
                         Rediger
                     </a>
