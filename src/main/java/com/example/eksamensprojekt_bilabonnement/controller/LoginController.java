@@ -37,7 +37,7 @@ public class LoginController {
 
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
-            return "redirect:/getLogin";
+            return "login";
         }
 
         Employee employee = employeeRepository.login(username, password);

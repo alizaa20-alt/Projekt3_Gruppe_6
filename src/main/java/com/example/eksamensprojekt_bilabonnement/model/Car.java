@@ -56,8 +56,8 @@ public class Car {
         return vehicleNumber;
     }
 
-    public void setVehicle_number(String vehicle_number) {
-        this.vehicleNumber = vehicle_number;
+    public void setVehicleNumber(String vehicleNumber) {
+        this.vehicleNumber = vehicleNumber;
     }
 
     public String getBrand() {

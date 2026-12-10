@@ -10,7 +10,6 @@
 </head>
 <body>
 
-<!-- Navigation -->
 <nav class="navbar">
 
     <div class="logo">
@@ -28,15 +27,12 @@
 
 </nav>
 
-
-<!-- Hovedindhold -->
 <div class="container">
 
     <h1>Skadesrapport
         <span th:text="${damageReport.id}"></span>
     </h1>
 
-    <!-- Oplysninger om skadesrapporten -->
     <div class="details-card">
 
         <table class="details-table">
@@ -70,8 +66,6 @@
 
     </div>
 
-
-    <!-- Registrerede skader -->
     <h2>Registrerede skader</h2>
 
     <div class="details-card">
@@ -118,8 +112,6 @@
 
     </div>
 
-
-    <!-- Knapper -->
     <div class="bottom-actions">
 
         <a th:href="@{/damageReports}" class="back-button">

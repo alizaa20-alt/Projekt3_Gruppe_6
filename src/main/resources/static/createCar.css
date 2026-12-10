@@ -139,6 +139,12 @@ h1 {
     margin: 6px 0 24px 0;
 }
 
+.error-message {
+    color: #d93025;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
 .form-buttons {
     display: flex;
     justify-content: flex-end;

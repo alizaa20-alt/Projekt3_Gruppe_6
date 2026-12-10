@@ -84,7 +84,7 @@ public class CarRepository {
             if (resultSet.next()) {
                 car.setId(resultSet.getInt("car_id"));
                 car.setLicensePlate(resultSet.getString("license_plate"));
-                car.setVehicle_number(resultSet.getString("vehicle_number"));
+                car.setVehicleNumber(resultSet.getString("vehicle_number"));
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setStatus(Status.valueOf(resultSet.getString("status")));
@@ -114,7 +114,7 @@ public class CarRepository {
                 Car car = new Car();
                 car.setId(resultSet.getInt("car_id"));
                 car.setLicensePlate(resultSet.getString("license_plate"));
-                car.setVehicle_number(resultSet.getString("vehicle_number"));
+                car.setVehicleNumber(resultSet.getString("vehicle_number"));
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setStatus(Status.valueOf(resultSet.getString("status")));
