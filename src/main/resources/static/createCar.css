@@ -1,0 +1,192 @@
+/* Generel styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202b36;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    height: 70px;
+    background-color: #15324f;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 25px;
+}
+
+.logo {
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 15px;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 24px 5px;
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+}
+
+nav a:hover {
+    border-bottom: 3px solid #65a8f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.role {
+    background-color: #294d70;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+}
+
+/* Indhold på siden */
+.container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.form-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #15324f;
+    font-size: 28px;
+    margin: 0 0 22px 0;
+}
+
+.car-form {
+    background-color: white;
+    border: 1px solid #d5dee8;
+    border-radius: 12px;
+    padding: 28px 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #202b36;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dee8;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #202b36;
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #205bb0;
+}
+
+.helper-text {
+    font-size: 13px;
+    color: #666;
+    margin: 6px 0 24px 0;
+}
+
+.error-message {
+    color: #d93025;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cancel-button {
+    background-color: white;
+    color: #202b36;
+    border: 1px solid #d5dee8;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.cancel-button:hover {
+    background-color: #f7f9fc;
+}
+
+.submit-button {
+    background-color: #205bb0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background-color: #15324f;
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .car-form {
+        padding: 20px;
+    }
+}

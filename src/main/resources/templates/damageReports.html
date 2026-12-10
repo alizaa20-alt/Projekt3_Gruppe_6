@@ -8,7 +8,6 @@
 </head>
 <body>
 
-<!-- Navigation -->
 <nav class="navbar">
 
     <div class="logo">
@@ -29,7 +28,6 @@
 
 <main class="container">
 
-    <!-- Afventer kontrol -->
     <section class="section-block">
 
         <h1>Afventer kontrol</h1>
@@ -52,10 +50,8 @@
 
                     <td th:text="${agreement.id}"></td>
 
-                    <!-- Viser foreløbig bilens ID -->
                     <td th:text="${agreement.carId}"></td>
 
-                    <!-- Viser foreløbig kundens ID -->
                     <td th:text="${agreement.customerId}"></td>
 
                     <td th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}"></td>
@@ -81,8 +77,6 @@
 
     </section>
 
-
-    <!-- Oprettede skadesrapporter -->
     <section class="section-block">
 
         <h2>Oprettede skadesrapporter</h2>
