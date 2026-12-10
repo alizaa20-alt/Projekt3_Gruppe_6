@@ -50,7 +50,7 @@
 
                     <option th:each="customer : ${customers}"
                             th:value="${customer.id}"
-                            th:text="${customer.first_name + ' ' + customer.last_name}">
+                            th:text="${customer.firstName + ' ' + customer.lastName}">
                     </option>
                 </select>
             </div>

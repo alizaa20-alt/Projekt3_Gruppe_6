@@ -32,7 +32,7 @@ public class CustomerRepository {
                         resultSet.getString("first_name"),
                         resultSet.getString("last_name"),
                         resultSet.getString("email"),
-                        resultSet.getInt("phone_number")
+                        resultSet.getString("phone_number")
                 );
 
                 customers.add(customer);
@@ -57,10 +57,10 @@ public class CustomerRepository {
 
             if (resultSet.next()) {
                 customer.setId(resultSet.getInt("customer_id"));
-                customer.setFirst_name(resultSet.getString("first_name"));
-                customer.setLast_name(resultSet.getString("last_name"));
+                customer.setFirstName(resultSet.getString("first_name"));
+                customer.setLastName(resultSet.getString("last_name"));
                 customer.setEmail(resultSet.getString("email"));
-                customer.setPhone_number(resultSet.getInt("phone_number"));
+                customer.setPhoneNumber(resultSet.getString("phone_number"));
             }
 
         }catch(SQLException e) {
@@ -68,5 +68,43 @@ public class CustomerRepository {
         }
 
         return customer;
+    }
+
+    public void createCustomer(Customer customer) {
+        String sql = "INSERT INTO Customer(first_name, last_name, email, phone_number)" +
+                     "VALUES(?, ?, ?, ?)";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, customer.getFirstName());
+            statement.setString(2, customer.getLastName());
+            statement.setString(3, customer.getEmail());
+            statement.setString(4, customer.getPhoneNumber());
+
+            statement.executeUpdate();
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public boolean emailExists(String email) {
+        String sql = "SELECT * FROM Customer WHERE email = ?";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, email);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            return resultSet.next();
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }
