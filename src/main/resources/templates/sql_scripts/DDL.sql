@@ -7,7 +7,7 @@ CREATE TABLE Customer (
       first_name VARCHAR(50) NOT NULL,
       last_name VARCHAR(50) NOT NULL,
       email VARCHAR(100) UNIQUE NOT NULL,
-      phone_number INT NOt NULL
+      phone_number VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE Employee (

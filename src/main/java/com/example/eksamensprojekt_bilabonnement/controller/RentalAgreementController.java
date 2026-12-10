@@ -72,6 +72,9 @@ public class RentalAgreementController {
         agreement.setEndDate(endDate);
         agreement.setPrice(type.getMonthlyPrice());
 
+        System.out.println("Valgt carId: " + agreement.getCarId());
+        System.out.println("Status ændres til: Lejet");
+
         rentalAgreementRepository.createRentalAgreement(agreement);
         carRepository.updateCarStatus(agreement.getCarId(), Status.Lejet);
 

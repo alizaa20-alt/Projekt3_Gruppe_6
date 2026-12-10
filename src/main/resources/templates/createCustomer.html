@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opret bil</title>
+    <link rel="stylesheet" th:href="@{/createCar.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/rentalAgreements}">Lejeaftaler</a>
+        <a th:href="@{/customers}" class="active">Kunder</a>
+        <a th:href="@{/cars}">Biler</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Dataregistrering</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="form-wrapper">
+        <h1>Opret kunde</h1>
+
+        <form class="car-form" th:action="@{/createCustomer}" th:object="${customer}" method="post">
+
+            <div class="form-group">
+                <label for="firstName">Fornavn</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required>
+
+                <p th:if="${errors != null and errors.containsKey('firstName')}"
+                   th:text="${errors.get('firstName')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Efternavn</label>
+                <input type="text" id="lastName" th:field="*{lastName}" required>
+
+                <p th:if="${errors != null and errors.containsKey('lastName')}"
+                   th:text="${errors.get('lastName')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" th:field="*{email}" required>
+
+                <p th:if="${errors != null and errors.containsKey('email')}"
+                   th:text="${errors.get('email')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Telefonnummer</label>
+                <input type="text" id="phoneNumber" th:field="*{phoneNumber}" required>
+
+                <p th:if="${errors != null and errors.containsKey('phoneNumber')}"
+                   th:text="${errors.get('phoneNumber')}"
+                   class="error-message">
+                </p>
+
+            </div>
+
+
+            <p class="helper-text">Alle felter skal udfyldes. Email skal være unikke.</p>
+
+            <div class="form-buttons">
+                <a th:href="@{/customers}" class="cancel-button">Annuller</a>
+                <button type="submit" class="submit-button">Gem kunde</button>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>
