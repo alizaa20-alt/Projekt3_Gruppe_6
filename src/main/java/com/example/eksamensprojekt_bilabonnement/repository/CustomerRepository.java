@@ -89,13 +89,14 @@ public class CustomerRepository {
         }
     }
 
-    public boolean emailExists(String email) {
-        String sql = "SELECT * FROM Customer WHERE email = ?";
+    public boolean emailExists(String email, int id) {
+        String sql = "SELECT * FROM Customer WHERE email = ? AND customer_id != ?";
 
         try(Connection connection = dataSource.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, email);
+            statement.setInt(2, id);
 
             ResultSet resultSet = statement.executeQuery();
 
@@ -106,5 +107,25 @@ public class CustomerRepository {
         }
 
         return false;
+    }
+
+    public void editCustomer(Customer editedCustomer) {
+        String sql = "UPDATE Customer SET first_name = ?, last_name = ?, " +
+                "email = ?, phone_number = ? WHERE customer_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, editedCustomer.getFirstName());
+            statement.setString(2, editedCustomer.getLastName());
+            statement.setString(3, editedCustomer.getEmail());
+            statement.setString(4, editedCustomer.getPhoneNumber());
+            statement.setInt(5, editedCustomer.getId());
+
+            statement.executeUpdate();
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

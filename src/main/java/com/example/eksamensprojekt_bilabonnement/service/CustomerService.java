@@ -27,9 +27,9 @@ public class CustomerService {
             errors.put("lastName", "Efternavn skal udfyldees.");
         }
 
-        if (customer.getEmail() == null) {
+        if (customer.getEmail() == null || customer.getEmail().trim().isEmpty()) {
             errors.put("email", "Email skal udfyldes.");
-        } else if(customerRepository.emailExists(customer.getEmail())) {
+        } else if(customerRepository.emailExists(customer.getEmail(), customer.getId())) {
             errors.put("email", "Denne email er allerede registreret");
         }
 
