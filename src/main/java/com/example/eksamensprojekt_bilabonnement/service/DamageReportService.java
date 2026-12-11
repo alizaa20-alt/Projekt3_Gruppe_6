@@ -55,34 +55,27 @@ public class DamageReportService {
 
     public double calculateTotalPrice(List<String> descriptions, List<Double> prices) {
 
-        if ((descriptions == null || descriptions.isEmpty()) && (prices == null || prices.isEmpty())) {
+        if (descriptions == null || prices == null) {
             return 0;
         }
 
-        if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
-            throw new IllegalArgumentException(
-                    "Skadelinjerne er ugyldige."
-            );
+        if (descriptions.size() != prices.size()) {
+            throw new IllegalArgumentException("Skadelinjerne er ugyldige.");
         }
 
         double total = 0;
 
         for (int i = 0; i < descriptions.size(); i++) {
+
             String description = descriptions.get(i);
             Double price = prices.get(i);
 
-            boolean hasDescription = description != null && !description.isBlank();
-
-            boolean hasPrice = price != null;
-
-            if (!hasDescription && !hasPrice) {
+            if ((description == null || description.isBlank()) && price == null) {
                 continue;
             }
 
-            if (!hasDescription || !hasPrice || !Double.isFinite(price) || price < 0) {
-                throw new IllegalArgumentException(
-                        "Hver skade skal have en beskrivelse og en gyldig pris."
-                );
+            if (description == null || description.isBlank() || price == null || !Double.isFinite(price) || price < 0) {
+                throw new IllegalArgumentException("Hver skade skal have en beskrivelse og en gyldig pris.");
             }
 
             total += price;

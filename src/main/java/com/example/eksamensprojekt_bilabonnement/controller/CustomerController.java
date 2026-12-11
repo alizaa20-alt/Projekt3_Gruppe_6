@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;
 
@@ -79,6 +80,50 @@ public class CustomerController {
         customerRepository.createCustomer(customer);
 
         return "redirect:/customers";
+    }
+
+    @GetMapping("/editCustomer")
+    public String showEditCar(@RequestParam("id") int id, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/getLogin";
+        }
+
+        Customer customer = customerRepository.getCustomerById(id);
+
+        model.addAttribute("customer", customer);
+
+        return "editCustomer";
+    }
+
+    @PostMapping("/editCustomer")
+    public String editCustomer(@ModelAttribute Customer customer, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/getLogin";
+        }
+
+        Map<String, String> errors = customerService.validateCustomer(customer);
+
+        if (!errors.isEmpty()) {
+            model.addAttribute("errors", errors);
+            model.addAttribute("customer", customer);
+            return "editCustomer";
+        }
+
+        customerRepository.editCustomer(customer);
+
+        return "redirect:customers";
     }
 
 }

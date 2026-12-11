@@ -98,7 +98,14 @@ public class DamageReportController {
 
         damageReportService.createDamage(descriptions, prices, report);
 
-        carRepository.updateCarStatus(agreement.getCarId(), Status.Værksted);
+        if (descriptions != null && !descriptions.isEmpty()
+                && descriptions.get(0) != null && !descriptions.get(0).isBlank()) {
+
+            carRepository.updateCarStatus(agreement.getCarId(), Status.Værksted);
+
+        }else {
+            carRepository.updateCarStatus(agreement.getCarId(), Status.Ledig);
+        }
 
         return "redirect:/damageReports";
     }
