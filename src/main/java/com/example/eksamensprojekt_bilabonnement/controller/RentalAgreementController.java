@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 @Controller
 public class RentalAgreementController {
@@ -72,9 +73,6 @@ public class RentalAgreementController {
         agreement.setEndDate(endDate);
         agreement.setPrice(type.getMonthlyPrice());
 
-        System.out.println("Valgt carId: " + agreement.getCarId());
-        System.out.println("Status ændres til: Lejet");
-
         rentalAgreementRepository.createRentalAgreement(agreement);
         carRepository.updateCarStatus(agreement.getCarId(), Status.Lejet);
 
@@ -128,5 +126,72 @@ public class RentalAgreementController {
 
         return "viewRentalAgreement";
     }
-}
 
+    @GetMapping("/editAgreement")
+    public String showEditAgreement(@RequestParam("id") int id, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/getLogin";
+        }
+
+        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(id);
+        System.out.println("Startdato: " + agreement.getStartDate());
+
+        if (agreement == null || agreement.getId() == 0) {
+            return "redirect:/dataregistrering";
+        }
+
+        ArrayList<Car> cars = carRepository.getAllAvailableCars();
+        Car currentCar = carRepository.getCarById(agreement.getCarId());
+
+        if (!cars.contains(currentCar)) {
+            cars.add(currentCar);
+        }
+
+        model.addAttribute("agreement", agreement);
+        model.addAttribute("cars", cars);
+        model.addAttribute("customers", customerRepository.getAllCustomers());
+        model.addAttribute("locations", locationRepository.getAllLocations());
+        model.addAttribute("subscriptionTypes", SubscriptionType.values());
+
+        return "editAgreement";
+    }
+
+    @PostMapping("/editAgreement")
+    public String editAgreement(@ModelAttribute RentalAgreement agreement, HttpSession session) {
+
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DATA_ENTRY) {
+            return "redirect:/getLogin";
+        }
+
+        RentalAgreement oldAgreement = rentalAgreementRepository.getRentalAgreementById(agreement.getId());
+
+        if (oldAgreement == null || oldAgreement.getId() == 0) {
+            return("redirect:/dataEntry");
+        }
+
+        SubscriptionType type = agreement.getSubscriptionType();
+        LocalDate endDate = agreement.getStartDate().plusMonths(type.getDurationMonths());
+        agreement.setEndDate(endDate);
+        agreement.setPrice(type.getMonthlyPrice());
+        rentalAgreementRepository.editAgreement(agreement);
+
+        if(oldAgreement.getCarId() != agreement.getCarId()){
+            carRepository.updateCarStatus(oldAgreement.getCarId(), Status.Ledig);
+            carRepository.updateCarStatus(agreement.getCarId(), Status.Lejet);
+        }
+
+        return"redirect:/viewRentalAgreement?id=" + agreement.getId();
+    }
+}
