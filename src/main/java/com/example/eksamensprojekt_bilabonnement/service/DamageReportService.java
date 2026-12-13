@@ -106,4 +106,43 @@ public class DamageReportService {
 
         }
     }
+
+    public void editDamageReport(int damageReportId,
+                                 ArrayList<Integer> damageIds,
+                                 ArrayList<String> descriptions,
+                                 ArrayList<Double> prices) {
+
+        for (int i = 0; i < descriptions.size(); i++) {
+
+            int damageId = damageIds.get(i);
+            String description = descriptions.get(i);
+            Double price = prices.get(i);
+
+            if ((description == null || description.isBlank()) && damageId > 0) {
+                damageRepository.deleteDamage(damageId);
+            }
+
+            else if (description != null && !description.isBlank() && price != null) {
+
+                Damage damage = new Damage();
+
+                damage.setDamageReportId(damageReportId);
+                damage.setDescription(description);
+                damage.setPrice(price);
+
+                System.out.println("Skade ID: " + damageId);
+                System.out.println("Beskrivelse: " + description);
+                System.out.println("Pris: " + price);
+
+                if (damageId > 0) {
+
+                    damage.setDamageId(damageId);
+                    damageRepository.editDamage(damage);
+
+                } else {
+                    damageRepository.createDamage(damage);
+                }
+            }
+        }
+    }
 }

@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rediger skadesrapport</title>
+    <link rel="stylesheet" th:href="@{/createDamageReport.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img th:src="@{/bilabonnement_Logo.jpg}" alt="Bilabonnements logo">
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/damageReports}" class="active">Skadesrapporter</a>
+        <a th:href="@{/carsInWorkShop}">Biler i værksted</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="role">Rolle: Skade og udbedring</span>
+        <a th:href="@{/logout}">Log ud</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>Rediger skadesrapport</h1>
+
+    <form th:action="@{/editDamageReport}" method="post">
+
+        <!-- Skadesrapportens ID -->
+        <input type="hidden" name="damageReportId"
+               th:value="${damageReport.id}">
+
+        <div class="report-card">
+
+            <div class="info-banner">
+                <p>
+                    <span th:text="'Lejeaftale ' + ${agreement.id}">Lejeaftale 100</span>
+                    ·
+                    <span th:text="${customer.firstName + ' ' + customer.lastName}">Testkunde D</span>
+                </p>
+
+                <p th:text="${car.brand + ' ' + car.model + ' · ' + car.licensePlate}">
+                    Renault Clio · GH 45 678
+                </p>
+
+                <p>
+                    <span th:text="'Rapportdato: ' + ${#temporals.format(damageReport.reportDate, 'dd-MM-yyyy')}">
+                        Rapportdato: 27-11-2026
+                    </span>
+                    ·
+                    <span th:text="'Medarbejder: ' + ${session.employee.username}">
+                        Medarbejder: [brugernavn]
+                    </span>
+                </p>
+            </div>
+
+            <table class="damage-table">
+                <thead>
+                <tr>
+                    <th class="col-desc">Beskrivelse</th>
+                    <th class="col-price">Pris (kr.)</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <!-- Række 1 -->
+                <tr>
+                    <td>
+                        <input type="hidden" name="damageIds"
+                               th:value="${damages.size() > 0 ? damages[0].damageId : 0}">
+
+                        <input type="text" name="descriptions"
+                               placeholder="Beskriv skaden"
+                               th:value="${damages.size() > 0 ? damages[0].description : ''}">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices"
+                               placeholder="Pris" min="0" step="1"
+                               th:value="${damages.size() > 0 ? damages[0].price : ''}">
+                    </td>
+                </tr>
+
+                <!-- Række 2 -->
+                <tr>
+                    <td>
+                        <input type="hidden" name="damageIds"
+                               th:value="${damages.size() > 1 ? damages[1].damageId : 0}">
+
+                        <input type="text" name="descriptions"
+                               placeholder="Beskriv skaden"
+                               th:value="${damages.size() > 1 ? damages[1].description : ''}">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices"
+                               placeholder="Pris" min="0" step="1"
+                               th:value="${damages.size() > 1 ? damages[1].price : ''}">
+                    </td>
+                </tr>
+
+                <!-- Række 3 -->
+                <tr>
+                    <td>
+                        <input type="hidden" name="damageIds"
+                               th:value="${damages.size() > 2 ? damages[2].damageId : 0}">
+
+                        <input type="text" name="descriptions"
+                               placeholder="Beskriv skaden"
+                               th:value="${damages.size() > 2 ? damages[2].description : ''}">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices"
+                               placeholder="Pris" min="0" step="1"
+                               th:value="${damages.size() > 2 ? damages[2].price : ''}">
+                    </td>
+                </tr>
+
+                <!-- Række 4 -->
+                <tr>
+                    <td>
+                        <input type="hidden" name="damageIds"
+                               th:value="${damages.size() > 3 ? damages[3].damageId : 0}">
+
+                        <input type="text" name="descriptions"
+                               placeholder="Beskriv skaden"
+                               th:value="${damages.size() > 3 ? damages[3].description : ''}">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices"
+                               placeholder="Pris" min="0" step="1"
+                               th:value="${damages.size() > 3 ? damages[3].price : ''}">
+                    </td>
+                </tr>
+
+                <!-- Række 5 -->
+                <tr>
+                    <td>
+                        <input type="hidden" name="damageIds"
+                               th:value="${damages.size() > 4 ? damages[4].damageId : 0}">
+
+                        <input type="text" name="descriptions"
+                               placeholder="Beskriv skaden"
+                               th:value="${damages.size() > 4 ? damages[4].description : ''}">
+                    </td>
+
+                    <td>
+                        <input type="number" name="prices"
+                               placeholder="Pris" min="0" step="1"
+                               th:value="${damages.size() > 4 ? damages[4].price : ''}">
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <div class="card-footer">
+                <span class="helper-text">
+                    Du kan redigere eksisterende skader og tilføje nye.
+                </span>
+
+                <div class="footer-buttons">
+                    <a th:href="@{/damageReports}" class="cancel-button">Annuller</a>
+                    <button type="submit" class="submit-button">Gem ændringer</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

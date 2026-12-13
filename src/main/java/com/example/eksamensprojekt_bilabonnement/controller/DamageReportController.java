@@ -55,7 +55,6 @@ public class DamageReportController {
         Car car = carRepository.getCarById(agreement.getCarId());
         Customer customer = customerRepository.getCustomerById(agreement.getCustomerId());
 
-
         model.addAttribute("agreement", agreement);
         model.addAttribute("damageReport", new DamageReport());
         model.addAttribute("car", car);
@@ -144,10 +143,14 @@ public class DamageReportController {
             return "redirect:/getLogin";
         }
 
-        DamageReport damageReport = damageReportRepository.getDamageReportById(id);
-        ArrayList<Damage> damages = damageRepository.getDamagesByDamageReportId(id);
-        Employee createdBy = employeeRepository.getEmployeeById(damageReport.getEmployeeId());
-        RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(damageReport.getRentalAgreementId());
+        DamageReport damageReport =
+                damageReportRepository.getDamageReportById(id);
+        ArrayList<Damage> damages =
+                damageRepository.getDamagesByDamageReportId(id);
+        Employee createdBy =
+                employeeRepository.getEmployeeById(damageReport.getEmployeeId());
+        RentalAgreement agreement =
+                rentalAgreementRepository.getRentalAgreementById(damageReport.getRentalAgreementId());
         Car car = carRepository.getCarById(agreement.getCarId());
 
         model.addAttribute("damageReport", damageReport);
@@ -194,5 +197,73 @@ public class DamageReportController {
         carRepository.updateCarStatus(carId, Status.Ledig);
 
         return "redirect:/carsInWorkShop";
+    }
+
+    @GetMapping("/editDamageReport")
+    public String showEditDamage(@RequestParam("id") int damageReportId, Model model, HttpSession session) {
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DAMAGE_REPAIR) {
+            return "redirect:/getLogin";
+        }
+
+        ArrayList<Damage> damages =
+                damageRepository.getDamagesByDamageReportId(damageReportId);
+
+        DamageReport damageReport =
+                damageReportRepository.getDamageReportById(damageReportId);
+
+        RentalAgreement agreement=
+                rentalAgreementRepository.getRentalAgreementById(damageReport.getRentalAgreementId());
+
+        Car car = carRepository.getCarById(agreement.getCarId());
+
+        Customer customer =
+                customerRepository.getCustomerById(agreement.getCustomerId());
+
+
+        model.addAttribute("damages", damages);
+        model.addAttribute("damageReport", damageReport);
+        model.addAttribute("agreement", agreement);
+        model.addAttribute("car", car);
+        model.addAttribute("customer", customer);
+
+        return "editDamageReport";
+    }
+
+    @PostMapping("/editDamageReport")
+    public String editDamageReport(@RequestParam int damageReportId,
+                                   @RequestParam ArrayList<Integer> damageIds,
+                                   @RequestParam ArrayList<String> descriptions,
+                                   @RequestParam ArrayList<Double> prices,
+                                   HttpSession session) {
+
+        Employee employee = (Employee) session.getAttribute("employee");
+
+        if (employee == null) {
+            return "redirect:/getLogin";
+        }
+
+        if (employee.getRole() != Role.DAMAGE_REPAIR) {
+            return "redirect:/getLogin";
+        }
+
+        double totalPrice =
+                damageReportService.calculateTotalPrice(descriptions, prices);
+
+        damageReportService.editDamageReport(
+                damageReportId, damageIds, descriptions, prices);
+
+        DamageReport report =
+                damageReportRepository.getDamageReportById(damageReportId);
+        report.setTotalPrice(totalPrice);
+
+        damageReportRepository.updateDamageReport(report);
+
+        return "redirect:/damageReports";
     }
 }
