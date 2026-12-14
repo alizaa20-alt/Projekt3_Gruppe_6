@@ -20,10 +20,7 @@ public class DamageRepository {
 
     public void createDamage(Damage damage) {
 
-        String sql = """
-            INSERT INTO Damage (description, price,damage_report_id)
-            VALUES (?, ?, ?)
-            """;
+        String sql = "INSERT INTO Damage (description, price, damage_report_id) VALUES (?, ?, ?)";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -35,9 +32,7 @@ public class DamageRepository {
             statement.executeUpdate();
 
         } catch (SQLException e) {
-            throw new IllegalStateException(
-                    "Kunne ikke gemme skaden i databasen.", e
-            );
+            e.printStackTrace();
         }
     }
 
@@ -46,8 +41,8 @@ public class DamageRepository {
         String sql = "SELECT * FROM Damage WHERE damage_report_id = ?";
         ArrayList<Damage> damages = new ArrayList<>();
 
-        try(Connection connection = dataSource.getConnection();
-        PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, id);
             ResultSet resultSet = statement.executeQuery();
@@ -63,10 +58,42 @@ public class DamageRepository {
                 damages.add(damage);
             }
 
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 
         return damages;
+    }
+
+    public void editDamage(Damage damage) {
+
+        String sql = "UPDATE Damage SET description = ?, price = ? WHERE damage_id = ? ";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, damage.getDescription());
+            statement.setDouble(2, damage.getPrice());
+            statement.setInt(3, damage.getDamageId());
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void deleteDamage(int damageId) {
+        String sql = "DELETE FROM Damage WHERE damage_id = ?";
+
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, damageId);
+            statement.executeUpdate();
+
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

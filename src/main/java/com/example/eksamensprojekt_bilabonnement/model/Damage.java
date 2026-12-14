@@ -1,13 +1,13 @@
 package com.example.eksamensprojekt_bilabonnement.model;
 
 public class Damage {
-    private int damage_id;
+    private int damageId;
     private String description;
     private double price;
     private int damageReportId;
 
-    public Damage(int damage_id, String description, double price, int damageReportId) {
-        this.damage_id = damage_id;
+    public Damage(int damageId, String description, double price, int damageReportId) {
+        this.damageId = damageId;
         this.description = description;
         this.price = price;
         this.damageReportId = damageReportId;
@@ -15,12 +15,12 @@ public class Damage {
 
     public Damage() {}
 
-    public int getDamage_id() {
-        return damage_id;
+    public int getDamageId() {
+        return damageId;
     }
 
-    public void setDamage_id(int damage_id) {
-        this.damage_id = damage_id;
+    public void setDamageId(int damageId) {
+        this.damageId = damageId;
     }
 
     public String getDescription() {
