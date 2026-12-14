@@ -89,6 +89,10 @@ public class CustomerRepository {
         }
     }
 
+    //Denne metode undersøger, om en email allerede er i brug.
+    //Når man opretter en kunde undersøges alle emails.
+    //Når man redigere en kunde undersøges alle emails, undtagen den kunde man redigere.
+    // Dette er for at sikre, at man ikke bruger den samme email.
     public boolean emailExists(String email, int id) {
         String sql = "SELECT * FROM Customer WHERE email = ? AND customer_id != ?";
 

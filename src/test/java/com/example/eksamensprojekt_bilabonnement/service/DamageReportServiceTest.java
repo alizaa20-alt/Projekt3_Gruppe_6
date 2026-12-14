@@ -8,25 +8,49 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DamageReportServiceTest {
 
-    DamageReportService service = new DamageReportService();
-
+    //Test af happy flow
     @Test
-    void calculatesCorrectTotal() {
-        double total = service.calculateTotalPrice(
-                new ArrayList<>(List.of("Bule", "Ridse")),
-                new ArrayList<>(List.of(500.0, 250.0))
-        );
+    void calculateTotalPriceWithEmptyRows() {
 
-        assertEquals(750.0, total);
+        //Arrange
+        DamageReportService service = new DamageReportService();
+        ArrayList<String> damages = new ArrayList<>();
+        damages.add("bule");
+        damages.add("");
+        damages.add("ridse");
+
+        ArrayList<Double> prices = new ArrayList<>();
+        prices.add(500.0);
+        prices.add(null);
+        prices.add(300.0);
+
+        //Act
+        double total = service.calculateTotalPrice(damages, prices);
+
+        //Assert
+        assertEquals(800.0, total);
     }
 
+    //Test af exception flow
     @Test
-    void rejectsNegativePrice() {
+    void calculateTotalPriceWithDifferentListSizes() {
+
+        //Arrange
+        DamageReportService service = new DamageReportService();
+        ArrayList<String> damages = new ArrayList<>();
+        damages.add("bule");
+        damages.add("ridse");
+        damages.add("fladt dæk");
+
+
+        ArrayList<Double> prices = new ArrayList<>();
+        prices.add(500.0);
+        prices.add(300.0);
+
+        //Act + assert
         assertThrows(IllegalArgumentException.class, () ->
-                service.calculateTotalPrice(
-                        new ArrayList<>(List.of("Bule")),
-                        new ArrayList<>(List.of(-100.0))
-                )
-        );
+                service.calculateTotalPrice(damages, prices));
+
     }
+
 }

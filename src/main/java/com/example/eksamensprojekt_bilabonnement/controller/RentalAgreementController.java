@@ -130,17 +130,19 @@ public class RentalAgreementController {
     @GetMapping("/editAgreement")
     public String showEditAgreement(@RequestParam("id") int id, Model model, HttpSession session) {
         Employee employee = (Employee) session.getAttribute("employee");
+        // Her hentes medarbejder objektet fra sessionen.
 
+        //Kontrollere om en medarbejder er logget ind.
         if (employee == null) {
             return "redirect:/getLogin";
         }
 
+        //Her kontrolleres det, om medarbejderen er fra dataregistrering.
         if (employee.getRole() != Role.DATA_ENTRY) {
             return "redirect:/getLogin";
         }
 
         RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(id);
-        System.out.println("Startdato: " + agreement.getStartDate());
 
         if (agreement == null || agreement.getId() == 0) {
             return "redirect:/dataregistrering";
@@ -149,6 +151,8 @@ public class RentalAgreementController {
         ArrayList<Car> cars = carRepository.getAllAvailableCars();
         Car currentCar = carRepository.getCarById(agreement.getCarId());
 
+        //Når en aftale redigeres, skal den bil der allerede er valgt
+        //også vises som en valgmulighed, selvom den er lejet.
         if (!cars.contains(currentCar)) {
             cars.add(currentCar);
         }
@@ -164,7 +168,6 @@ public class RentalAgreementController {
 
     @PostMapping("/editAgreement")
     public String editAgreement(@ModelAttribute RentalAgreement agreement, HttpSession session) {
-
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -187,6 +190,8 @@ public class RentalAgreementController {
         agreement.setPrice(type.getMonthlyPrice());
         rentalAgreementRepository.editAgreement(agreement);
 
+        //Hvis den redigerede lejeaftale får en anden bil end tidligere,
+        //sættes den gamle bil  til ledig og den nye bil sættes lejet.
         if(oldAgreement.getCarId() != agreement.getCarId()){
             carRepository.updateCarStatus(oldAgreement.getCarId(), Status.Ledig);
             carRepository.updateCarStatus(agreement.getCarId(), Status.Lejet);

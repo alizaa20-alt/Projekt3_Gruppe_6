@@ -33,6 +33,9 @@ public class LoginController {
                         @RequestParam("password") String password,
                         HttpSession session, Model model) {
 
+        //Session bruges til at gemme oplysninger om brugeren,
+        //mens brugeren er logget ind på hjemmesiden.
+
         Map<String, String> errors = employeeService.validateLogin(username, password);
 
         if (!errors.isEmpty()) {
@@ -48,6 +51,8 @@ public class LoginController {
         }
 
         session.setAttribute("employee", employee);
+        //Denne gemmer medarbejder objektet i sessionen under navnet employee,
+        //Dette gør, at man senere kan hente objektet og kontrollere, hvem medarbejderen er.
 
         if (employee.getRole() == Role.DATA_ENTRY) {
             return "redirect:/rentalAgreements";
@@ -63,7 +68,6 @@ public class LoginController {
 
         session.invalidate();
         return "redirect:/getLogin";
-
     }
 
     @GetMapping("/logout")
@@ -72,5 +76,4 @@ public class LoginController {
         return "redirect:/getLogin";
 
     }
-
 }

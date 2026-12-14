@@ -14,6 +14,9 @@ public class RentalAgreementService {
     @Autowired
     RentalAgreementRepository rentalAgreementRepository;
 
+    // Denne metode skal returnere alle aktive lejeaftaler, så antallet af aktive
+    // lejeaftaler vises på dashboarded i forretningsudvikling.
+
     public ArrayList<RentalAgreement> getActiveRentalAgreements() {
         ArrayList<RentalAgreement> allAgreements = rentalAgreementRepository.getAllRentalAgreements();
         ArrayList<RentalAgreement> activeAgreements = new ArrayList<>();

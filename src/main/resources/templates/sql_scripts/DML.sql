@@ -7,22 +7,24 @@ VALUES
     ('Maria', 'Jensen', 'maria.jensen@gmail.com', '44556677'),
     ('Anders', 'Nielsen', 'anders.nielsen@gmail.com', '55667788'),
     ('Sofie', 'Larsen', 'sofie.larsen@gmail.com', '66778899'),
-    ('Thomas', 'Pedersen', 'thomas.pedersen@gmail.com', '77889900');
+    ('Thomas', 'Pedersen', 'thomas.pedersen@gmail.com', '77889900'),
+    ('Pia', 'Olsen', 'pia.olsen@gmail.com', '88990011');
 
 INSERT INTO Car (license_plate, vehicle_number, brand, model, status, fuel_type, transmission)
 VALUES
-    ('AB12345', '1001', 'Fiat', '500C Connect 70HK', 'Ledig', 'Benzin', 'Manuel'),
-    ('CD23456', '1002', 'Fiat', '500 Bellavita Cabriolet', 'Ledig', 'Diesel', 'Manuel'),
+    ('AB12345', '1001', 'Fiat', '500C Connect 70HK', 'Lejet', 'Benzin', 'Manuel'),
+    ('CD23456', '1002', 'Fiat', '500 Bellavita Cabriolet', 'Værksted', 'Diesel', 'Manuel'),
     ('EF34567', '1003', 'Mitsubishi', 'Space Star Invite+', 'Ledig', 'Benzin', 'Manuel'),
     ('GH45678', '1004', 'Peugeot', '208 Allure+ 100HK', 'Ledig', 'Benzin', 'Manuel'),
-    ('IJ56789', '1005', 'Citroen', 'C3 VTR Sport 83HK', 'Ledig', 'Benzin', 'Automat'),
-    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'Ledig', 'Diesel', 'Automat');
+    ('IJ56789', '1005', 'Citroen', 'C3 VTR Sport 83HK', 'Lejet', 'Benzin', 'Automat'),
+    ('KL67890', '1006', 'Opel', 'Corsa GS 100HK', 'Lejet', 'Diesel', 'Automat'),
+    ('MN78901', '1007', 'Volkswagen', 'Polo 1.0 TSI', 'Ledig', 'Benzin', 'Manuel'),
+    ('NO89012', '1008', 'Toyota', 'Yaris', 'Ledig', 'Diesel', 'Automat');
 
 INSERT INTO Employee (username, password, role) VALUES
     ('dataregistrering', 'test123', 'DATA_ENTRY'),
     ('mekaniker', 'test123', 'DAMAGE_REPAIR'),
-    ('forretningsudvikler', 'test123', 'BUSINESS_DEVELOPMENT'),
-    ('demo', 'demo', 'DATA_ENTRY');
+    ('forretningsudvikler', 'test123', 'BUSINESS_DEVELOPMENT');
 
 INSERT INTO Location (city, street_name, street_number) VALUES
     ("Amager", "Løjtegårdsvej", 153),
@@ -31,5 +33,20 @@ INSERT INTO Location (city, street_name, street_number) VALUES
     ("Odense", "Egegårdsvej", 3),
     ("Esbjerg", "Spangsbjerg Møllevej",99);
 
-INSERT INTO Rental_agreement (employee_id, car_id, customer_id, pickup_location_id, return_location_id, subscription_type, price, start_date, end_date) VALUES
-    (1, 2, 1, 1, 1,'BASIC',3499.00,DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),DATE_ADD(DATE_SUB(CURRENT_DATE(), INTERVAL 10 DAY),INTERVAL 6 MONTH));
+INSERT INTO Rental_agreement (employee_id, car_id, customer_id, pickup_location_id,
+                              return_location_id, subscription_type, price,
+                              start_date, end_date)
+VALUES(1, 2, 3, 1, 1, 'BASIC', 3699, '2026-06-13', '2026-12-13'),
+      (1,1,1,4,4,'MEDIUM', 3299, '2026-12-10', '2027-12-10'),
+      (1,6,5,3,3,'MINI', 3699, '2026-12-14', '2027-03-14'),
+      (1,5,2,5,5,'MINI', 3699,'2026-09-11','2026-12-11'),
+      (1,3,6,1,2,'PLUS', 3099, '2024-12-08', '2026-12-08');
+
+INSERT INTO Damage_report (rental_agreement_id, report_date,total_price,employee_id)
+VALUES(1,'2026-12-12',2500, 2),
+      (5,'2026-12-09',0, 2);
+
+INSERT INTO Damage(description,price,damage_report_id)
+VALUES("Stor ridse på forruden", 1000, 1),
+      ("Bule på siden af bilen", 600,1),
+      ("Fladt dæk", 900, 1);

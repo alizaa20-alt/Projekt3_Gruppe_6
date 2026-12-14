@@ -1,15 +1,11 @@
 package com.example.eksamensprojekt_bilabonnement.repository;
 
 import com.example.eksamensprojekt_bilabonnement.model.RentalAgreement;
-import com.example.eksamensprojekt_bilabonnement.model.Status;
 import com.example.eksamensprojekt_bilabonnement.model.SubscriptionType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import com.example.eksamensprojekt_bilabonnement.model.DashboardStats;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
-import javax.xml.crypto.Data;
 import java.sql.*;
 import java.util.ArrayList;
 

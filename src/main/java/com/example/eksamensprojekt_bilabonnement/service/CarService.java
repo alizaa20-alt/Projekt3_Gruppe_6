@@ -22,6 +22,7 @@ public class CarService {
                 errors.put("vehicleNumber", "Vognnummer skal indeholde præcis 4 cifre.");
         }
 
+        //Denne if betingelse sikrer sig, at en nummerplade indeholder to bogstaver og fem tal.
         if (car.getLicensePlate() == null || !car.getLicensePlate().matches("[A-Z]{2}[0-9]{5}")) {
             errors.put("licensePlate", "Nummerpladen skal bestå af 2 bogstaver og 5 tal.");
         }
@@ -34,6 +35,8 @@ public class CarService {
             errors.put("model", "Model må maksimalt indeholde 50 tegn.");
         }
 
+        //Denne if betingelse tjekker om nummerpladen eller
+        // vognnummer allerede bruges af en anden bil i databasen.
         if (carRepository.carExists(car.getLicensePlate(), car.getVehicleNumber(), car.getId())) {
             errors.put("licensePlate", "Nummerplade eller vognnummer er allerede i brug.");
         }
