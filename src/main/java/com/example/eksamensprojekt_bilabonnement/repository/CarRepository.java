@@ -52,6 +52,7 @@ public class CarRepository {
         return cars;
     }
 
+    //Denne metode opdatere en bils status.
     public void updateCarStatus(int carId, Status status) {
         String sql = "UPDATE Car SET status = ? WHERE car_id = ?";
 
@@ -100,6 +101,7 @@ public class CarRepository {
 
     }
 
+    //Henter alle de biler, der er i værksted.
     public ArrayList<Car> getCarsInWorkShop() {
         String sql = "SELECT * FROM Car WHERE status = ?";
         ArrayList<Car> carsInWorkShop = new ArrayList<>();
@@ -207,7 +209,12 @@ public class CarRepository {
         }
     }
 
+    //Denne metode gør det muligt at tjekke, om nummerpladen eller vognnummeret
+    //allerede er i brug.
     public boolean carExists(String licensePlate, String vehicleNumber, int carId) {
+
+        //Undersøger om nummerpladen eller vognummeret findes i databasen.
+        //car_id != ? sikrer, at den bil man selv redigerer ikke tælles med.
         String sql = "SELECT * FROM Car WHERE (license_plate = ? OR vehicle_number = ?) " +
                     "AND car_id != ?";
 
@@ -220,11 +227,13 @@ public class CarRepository {
 
             ResultSet resultSet = statement.executeQuery();
             return resultSet.next();
+            //returnere true, hvis der findes et match.
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
+        //returnere false, hvis der ikke findes et match.
         return false;
     }
 

@@ -25,6 +25,7 @@ public class CustomerController {
 
     @GetMapping("/customers")
     public String showCustomers(Model model, HttpSession session) {
+        //
         Employee employee = (Employee) session.getAttribute("employee");
 
         if (employee == null) {
@@ -115,6 +116,8 @@ public class CustomerController {
 
         Map<String, String> errors = customerService.validateCustomer(customer);
 
+        //Hvis der er fejl, sendes de til HTML, så brugeren kan se fejlene.
+        //Redigeringssiden vises igen med de indtastede oplysninger.
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
             model.addAttribute("customer", customer);

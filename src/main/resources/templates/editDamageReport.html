@@ -30,7 +30,6 @@
 
     <form th:action="@{/editDamageReport}" method="post">
 
-        <!-- Skadesrapportens ID -->
         <input type="hidden" name="damageReportId"
                th:value="${damageReport.id}">
 
@@ -68,9 +67,9 @@
 
                 <tbody>
 
-                <!-- Række 1 -->
                 <tr>
                     <td>
+
                         <input type="hidden" name="damageIds"
                                th:value="${damages.size() > 0 ? damages[0].damageId : 0}">
 
@@ -86,7 +85,6 @@
                     </td>
                 </tr>
 
-                <!-- Række 2 -->
                 <tr>
                     <td>
                         <input type="hidden" name="damageIds"
@@ -104,7 +102,6 @@
                     </td>
                 </tr>
 
-                <!-- Række 3 -->
                 <tr>
                     <td>
                         <input type="hidden" name="damageIds"
@@ -122,7 +119,6 @@
                     </td>
                 </tr>
 
-                <!-- Række 4 -->
                 <tr>
                     <td>
                         <input type="hidden" name="damageIds"
@@ -140,7 +136,6 @@
                     </td>
                 </tr>
 
-                <!-- Række 5 -->
                 <tr>
                     <td>
                         <input type="hidden" name="damageIds"

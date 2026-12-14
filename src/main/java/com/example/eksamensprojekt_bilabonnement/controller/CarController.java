@@ -123,6 +123,10 @@ public class CarController {
         }
 
         Map<String, String> errors = carService.validateCar(car);
+        //Hvis der er fejl, sendes de til HTML, så de kan fremvises for brugeren.
+        //Redigeringssiden vises igen med de oplysninger man indtastede og
+        // de valgmuligheder man har for brændstof og gear.
+
         if (!errors.isEmpty()) {
             model.addAttribute("errors", errors);
             model.addAttribute("fuelTypes", FuelType.values());

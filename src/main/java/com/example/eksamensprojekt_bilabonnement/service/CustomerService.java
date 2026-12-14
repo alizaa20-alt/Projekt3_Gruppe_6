@@ -14,6 +14,7 @@ public class CustomerService {
     @Autowired
     CustomerRepository customerRepository;
 
+    //Denne metode validere, om oplysningerne indtastes korrekt ud fra det, der er gyldigt.
     public Map<String, String> validateCustomer(Customer customer) {
         Map<String, String> errors = new HashMap<>();
 
@@ -33,6 +34,7 @@ public class CustomerService {
             errors.put("email", "Denne email er allerede registreret");
         }
 
+        //Et nummer må maksimum være 8 cifre.
         if (customer.getPhoneNumber() == null || customer.getPhoneNumber().trim().isEmpty()) {
             errors.put("phoneNumber", "Telefonnummer skal udfyldes");
         } else if (!customer.getPhoneNumber().matches("[0-9]{8}")) {

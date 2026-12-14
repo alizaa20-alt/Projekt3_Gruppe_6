@@ -81,12 +81,6 @@ public class DamageReportController {
 
         RentalAgreement agreement = rentalAgreementRepository.getRentalAgreementById(rentalAgreementId);
 
-        if (agreement.getId() == 0 || agreement.getEndDate() == null || agreement.getEndDate().isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException(
-                    "Lejeaftalen er ikke afsluttet."
-            );
-        }
-
         double totalPrice = damageReportService.calculateTotalPrice(descriptions, prices);
 
         DamageReport report = new DamageReport();
@@ -97,14 +91,7 @@ public class DamageReportController {
 
         damageReportService.createDamage(descriptions, prices, report);
 
-        if (descriptions != null && !descriptions.isEmpty()
-                && descriptions.get(0) != null && !descriptions.get(0).isBlank()) {
-
-            carRepository.updateCarStatus(agreement.getCarId(), Status.Værksted);
-
-        }else {
-            carRepository.updateCarStatus(agreement.getCarId(), Status.Ledig);
-        }
+        damageReportService.updateCarStatusAfterReport(descriptions, agreement);
 
         return "redirect:/damageReports";
     }
@@ -258,6 +245,7 @@ public class DamageReportController {
         damageReportService.editDamageReport(
                 damageReportId, damageIds, descriptions, prices);
 
+        //Den eksisterende skadesrapport hentes og dens totalepris opdateres.
         DamageReport report =
                 damageReportRepository.getDamageReportById(damageReportId);
         report.setTotalPrice(totalPrice);
