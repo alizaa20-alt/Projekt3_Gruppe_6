@@ -264,6 +264,6 @@ public class DamageReportController {
 
         damageReportRepository.updateDamageReport(report);
 
-        return "redirect:/damageReports";
+        return "redirect:/viewDamageReport?id=" + damageReportId;
     }
 }

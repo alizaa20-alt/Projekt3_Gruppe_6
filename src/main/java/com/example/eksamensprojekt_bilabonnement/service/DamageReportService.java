@@ -130,10 +130,6 @@ public class DamageReportService {
                 damage.setDescription(description);
                 damage.setPrice(price);
 
-                System.out.println("Skade ID: " + damageId);
-                System.out.println("Beskrivelse: " + description);
-                System.out.println("Pris: " + price);
-
                 if (damageId > 0) {
 
                     damage.setDamageId(damageId);
