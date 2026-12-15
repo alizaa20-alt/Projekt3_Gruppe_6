@@ -38,8 +38,8 @@ INSERT INTO Rental_agreement (employee_id, car_id, customer_id, pickup_location_
                               start_date, end_date)
 VALUES(1, 2, 3, 1, 1, 'BASIC', 3699, '2026-06-13', '2026-12-13'),
       (1,1,1,4,4,'MEDIUM', 3299, '2026-12-10', '2027-12-10'),
-      (1,6,5,3,3,'MINI', 3699, '2026-12-14', '2027-03-14'),
-      (1,5,2,5,5,'MINI', 3699,'2026-09-11','2026-12-11'),
+      (1,6,5,3,3,'MINI', 3699, '2026-12-14', '2027-04-14'),
+      (1,5,2,5,5,'MINI', 3699,'2026-08-11','2026-12-11'),
       (1,3,6,1,2,'PLUS', 3099, '2024-12-08', '2026-12-08');
 
 INSERT INTO Damage_report (rental_agreement_id, report_date,total_price,employee_id)
