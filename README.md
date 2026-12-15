@@ -26,7 +26,8 @@ Applikationen er konfigureret til at forbinde til databasen **`projekt3_gruppe_6
 Følg disse trin i **MySQL Workbench** for at klargøre databasen:
 
 ### Trin A: Opret bruger (hvis den ikke allerede findes)
-Hvis brugeren `F26A` endnu ikke er oprettet på target-maskinen, køres følgende SQL-kommando først i root i MySQL Workbench:
+Hvis brugeren `F26A` endnu ikke er oprettet på target-maskinen, køres følgende SQL-kommando først i root, eller en anden
+administrator bruger i MySQL Workbench:
 
 ```sql
 CREATE USER IF NOT EXISTS 'F26A'@'%' IDENTIFIED BY '1234';
