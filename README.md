@@ -69,4 +69,4 @@ spring.datasource.password=1234
 
 Når konsollen i IntelliJ viser, at applikationen er startet, åbnes systemet i en webbrowser på:
 
-👉 **http://localhost:8080**
+**http://localhost:8080**
