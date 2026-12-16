@@ -4,10 +4,10 @@ USE projekt3_gruppe_6_db;
 
 CREATE TABLE Customer (
       customer_id INT AUTO_INCREMENT PRIMARY KEY,
-      first_name VARCHAR(50) NOT NULL,
-      last_name VARCHAR(50) NOT NULL,
-      email VARCHAR(100) UNIQUE NOT NULL,
-      phone_number VARCHAR(20) NOT NULL
+      first_name VARCHAR(20) NOT NULL,
+      last_name VARCHAR(20) NOT NULL,
+      email VARCHAR(50) UNIQUE NOT NULL,
+      phone_number VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE Employee (
@@ -19,17 +19,17 @@ CREATE TABLE Employee (
 
 CREATE TABLE Location (
       location_id INT AUTO_INCREMENT PRIMARY KEY,
-      city VARCHAR(100) NOT NULL,
-      street_name VARCHAR(100) NOT NULL,
-      street_number VARCHAR(20) NOT NULL
+      city VARCHAR(50) NOT NULL,
+      street_name VARCHAR(50) NOT NULL,
+      street_number VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE Car(
       car_id INT AUTO_INCREMENT PRIMARY KEY,
       license_plate VARCHAR(20) UNIQUE NOT NULL,
-      vehicle_number VARCHAR(50) UNIQUE NOT NULL,
-      brand VARCHAR(50) NOT NULL,
-      model VARCHAR(50) NOT NULL,
+      vehicle_number VARCHAR(10) UNIQUE NOT NULL,
+      brand VARCHAR(40) NOT NULL,
+      model VARCHAR(40) NOT NULL,
       fuel_type ENUM("Benzin", "Diesel") NOT NULL,
       transmission ENUM("Automat", "Manuel") NOT NULL,
       status ENUM("Lejet", "Ledig", "Værksted") NOT NULL
@@ -42,7 +42,7 @@ CREATE TABLE Rental_agreement (
       customer_id INT NOT NULL,
       pickup_location_id INT NOT NULL,
       return_location_id INT NOT NULL,
-      subscription_type VARCHAR(50) NOT NULL,
+      subscription_type VARCHAR(20) NOT NULL,
       price DECIMAL(10,2) NOT NULL,
       start_date DATE NOT NULL,
       end_date DATE NOT NULL,
@@ -79,7 +79,7 @@ CREATE TABLE Damage_report(
 
 CREATE TABLE Damage(
        damage_id INT AUTO_INCREMENT PRIMARY KEY,
-       description VARCHAR(255) NOT NULL,
+       description VARCHAR(200) NOT NULL,
        price DECIMAL(10,2) NOT NULL,
        damage_report_id INT NOT NULL,
 

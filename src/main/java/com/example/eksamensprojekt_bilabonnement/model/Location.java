@@ -5,14 +5,14 @@ import java.time.LocalDate;
 public class Location {
     private int id;
     private String city;
-    private String street_name;
-    private int street_number;
+    private String streetName;
+    private int streetNumber;
 
-    public Location(int id, String city, String street_name, int street_number) {
+    public Location(int id, String city, String streetName, int streetNumber) {
         this.id = id;
         this.city = city;
-        this.street_name = street_name;
-        this.street_number = street_number;
+        this.streetName = streetName;
+        this.streetNumber = streetNumber;
     }
 
     public Location() {}
@@ -33,19 +33,19 @@ public class Location {
         this.city = city;
     }
 
-    public String getStreet_name() {
-        return street_name;
+    public String getStreetName() {
+        return streetName;
     }
 
-    public void setStreet_name(String street_name) {
-        this.street_name = street_name;
+    public void setStreetName(String streetName) {
+        this.streetName = streetName;
     }
 
-    public int getStreet_number() {
-        return street_number;
+    public int getStreetNumber() {
+        return streetNumber;
     }
 
-    public void setStreet_number(int street_number) {
-        this.street_number = street_number;
+    public void setStreetNumber(int streetNumber) {
+        this.streetNumber = streetNumber;
     }
 }

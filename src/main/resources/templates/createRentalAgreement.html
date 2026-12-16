@@ -102,7 +102,7 @@
 
                     <option th:each="location : ${locations}"
                             th:value="${location.id}"
-                            th:text="${location.city + ' - ' + location.street_name + ' ' + location.street_number}">
+                            th:text="${location.city + ' - ' + location.streetName + ' ' + location.streetNumber}">
                     </option>
                 </select>
             </div>
@@ -117,7 +117,7 @@
 
                     <option th:each="location : ${locations}"
                             th:value="${location.id}"
-                            th:text="${location.city + ' - ' + location.street_name + ' ' + location.street_number}">
+                            th:text="${location.city + ' - ' + location.streetName + ' ' + location.streetNumber}">
                     </option>
                 </select>
             </div>

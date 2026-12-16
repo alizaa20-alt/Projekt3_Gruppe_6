@@ -57,8 +57,8 @@ public class LocationRepository {
             if (resultSet.next()) {
                 location.setId(resultSet.getInt("location_id"));
                 location.setCity(resultSet.getString("city"));
-                location.setStreet_name(resultSet.getString("street_name"));
-                location.setStreet_number(resultSet.getInt("street_number"));
+                location.setStreetName(resultSet.getString("street_name"));
+                location.setStreetNumber(resultSet.getInt("street_number"));
             }
 
         }catch(SQLException e) {
