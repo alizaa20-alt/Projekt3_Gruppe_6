@@ -151,7 +151,6 @@ public class DamageReportService {
                                  ArrayList<Integer> damageIds,
                                  ArrayList<String> descriptions,
                                  ArrayList<Double> prices) {
-
         for (int i = 0; i < descriptions.size(); i++) {
 
             int damageId = damageIds.get(i);
