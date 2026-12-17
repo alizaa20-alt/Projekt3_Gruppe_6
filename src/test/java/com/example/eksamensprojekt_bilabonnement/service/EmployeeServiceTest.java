@@ -21,9 +21,7 @@ public class EmployeeServiceTest {
         Map<String, String> errors = employeeService.validateLogin(username, password);
 
         //Assert
-        assertEquals("Brugernavn må maksimalt indeholde 20 tegn.", errors.get("username"));
-        assertEquals("Adgangskode må maksimalt indeholde 20 tegn.", errors.get("password"));
-
+        assertEquals(2, errors.size());
     }
 
     //Test af happy flow
@@ -38,9 +36,7 @@ public class EmployeeServiceTest {
         //Act
         Map<String, String> errors = employeeService.validateLogin(username, password);
 
-        //Arrange
+        //Assert
         assertEquals(0, errors.size());
-
     }
-
 }

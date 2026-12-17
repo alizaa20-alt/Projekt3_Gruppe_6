@@ -8,7 +8,9 @@ VALUES
     ('Anders', 'Nielsen', 'anders.nielsen@gmail.com', '55667788'),
     ('Sofie', 'Larsen', 'sofie.larsen@gmail.com', '66778899'),
     ('Thomas', 'Pedersen', 'thomas.pedersen@gmail.com', '77889900'),
-    ('Pia', 'Olsen', 'pia.olsen@gmail.com', '88990011');
+    ('Jaron', 'Kahalani', 'jaron.kahalani@gmail.com', '88990011'),
+    ('Bjørn', 'Christensen', 'bjørn.christensen@gmail.com', '99001122');
+
 
 INSERT INTO Car (license_plate, vehicle_number, brand, model, status, fuel_type, transmission)
 VALUES

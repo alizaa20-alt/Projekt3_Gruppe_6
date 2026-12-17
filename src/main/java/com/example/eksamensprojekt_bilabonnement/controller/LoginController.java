@@ -23,6 +23,11 @@ public class LoginController {
     @Autowired
     EmployeeService employeeService;
 
+    @GetMapping("/")
+    public String redirectLogin(){
+        return"redirect:/getLogin";
+    }
+
     @GetMapping("/getLogin")
     public String showLogin() {
         return "login";
