@@ -1,7 +1,7 @@
 package com.example.eksamensprojekt_bilabonnement.model;
 
 public enum SubscriptionType {
-    MINI("Mini - 4 måneder", 3, 3699),
+    MINI("Mini - 4 måneder", 4, 3699),
     BASIC("Basic - 6 måneder", 6, 3499),
     MEDIUM("Medium - 12 måneder", 12, 3299),
     PLUS("Plus - 24 måneder", 24,3099),
