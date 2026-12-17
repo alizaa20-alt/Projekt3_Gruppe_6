@@ -17,14 +17,14 @@ public class EmployeeService {
         if (username == null || username.isBlank()) {
             errors.put("username", "Du skal udfylde brugernavn.");
 
-        } else if(username.length() >= 20) {
+        } else if(username.length() > 20) {
             errors.put("username", "Brugernavn må maksimalt indeholde 20 tegn.");
         }
 
         if (password == null || password.isBlank()) {
             errors.put("password", "Du skal udfylde adgangskode.");
 
-        }else if(password.length() >= 20) {
+        }else if(password.length() > 20) {
             errors.put("password", "Adgangskode må maksimalt indeholde 20 tegn.");
         }
 

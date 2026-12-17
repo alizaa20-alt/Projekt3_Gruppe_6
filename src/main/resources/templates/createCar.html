@@ -56,7 +56,8 @@
 
             <div class="form-group">
                 <label for="licensePlate">Nummerplade</label>
-                <input type="text" id="licensePlate" th:field="*{licensePlate}" required>
+                <input type="text" id="licensePlate" th:field="*{licensePlate}" required
+                       placeholder="Nummerpladen skal indeholde store bogstaver">
 
                 <p th:if="${errors != null and errors.containsKey('licensePlate')}"
                    th:text="${errors.get('licensePlate')}"
