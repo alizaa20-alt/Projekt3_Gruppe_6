@@ -2,6 +2,7 @@ package com.example.eksamensprojekt_bilabonnement.controller;
 
 import com.example.eksamensprojekt_bilabonnement.model.*;
 import com.example.eksamensprojekt_bilabonnement.repository.*;
+import com.example.eksamensprojekt_bilabonnement.service.RentalAgreementService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,6 +20,9 @@ public class RentalAgreementController {
 
     @Autowired
     RentalAgreementRepository rentalAgreementRepository;
+
+    @Autowired
+    RentalAgreementService rentalAgreementService;
 
     @Autowired
     CarRepository carRepository;
@@ -95,7 +99,6 @@ public class RentalAgreementController {
 
         return "dataEntry";
     }
-
 
     @GetMapping("/viewRentalAgreement")
     public String viewRentalAgreement(@RequestParam("id") int id, Model model, HttpSession session) {
@@ -192,11 +195,9 @@ public class RentalAgreementController {
 
         //Hvis den redigerede lejeaftale får en anden bil end tidligere,
         //sættes den gamle bil  til ledig og den nye bil sættes lejet.
-        if(oldAgreement.getCarId() != agreement.getCarId()){
-            carRepository.updateCarStatus(oldAgreement.getCarId(), Status.Ledig);
-            carRepository.updateCarStatus(agreement.getCarId(), Status.Lejet);
-        }
+        rentalAgreementService.updateCarInAgreement(agreement, oldAgreement);
 
         return"redirect:/viewRentalAgreement?id=" + agreement.getId();
     }
+
 }
