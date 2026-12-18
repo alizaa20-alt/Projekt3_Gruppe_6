@@ -24,9 +24,9 @@ VALUES
     ('NO89012', '1008', 'Toyota', 'Yaris', 'Ledig', 'Diesel', 'Automat');
 
 INSERT INTO Employee (username, password, role) VALUES
-    ('dataregistrering', 'test123', 'DATA_ENTRY'),
-    ('mekaniker', 'test123', 'DAMAGE_REPAIR'),
-    ('forretningsudvikler', 'test123', 'BUSINESS_DEVELOPMENT');
+    ('demo', 'demo', 'DATA_ENTRY'),
+    ('demo_skade', 'demo', 'DAMAGE_REPAIR'),
+    ('demo_forretning', 'demo', 'BUSINESS_DEVELOPMENT');
 
 INSERT INTO Location (city, street_name, street_number) VALUES
     ("Amager", "Løjtegårdsvej", 153),
