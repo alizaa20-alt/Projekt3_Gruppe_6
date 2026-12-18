@@ -37,7 +37,6 @@ public class LoginController {
     public String login(@RequestParam("username") String username,
                         @RequestParam("password") String password,
                         HttpSession session, Model model) {
-
         //Session bruges til at gemme oplysninger om brugeren,
         //mens brugeren er logget ind på hjemmesiden.
 
