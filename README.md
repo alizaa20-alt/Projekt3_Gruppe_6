@@ -76,13 +76,13 @@ Når konsollen i IntelliJ viser, at applikationen er startet, åbnes systemet i 
 
 Systemet har tre roller og derfor tre brugere. Hver rolle har sine egne funktioner.
 For at logge ind som dataregistrering:
--Brugernavn: demo
--password:demo
+Brugernavn: demo
+password:demo
 
 For at logge ind som skade og udbedring:
--brugernavn: demo_skade
--password:demo
+Brugernavn: demo_skade
+Password:demo
 
 For at logge ind som forretningsudvikling:
--brugernavn:demo_forretning
--password:demo
+Brugernavn:demo_forretning
+Password:demo
