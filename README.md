@@ -70,20 +70,14 @@ spring.datasource.password=1234
 
 ## 4. Tilgå applikationen
 
-Når konsollen i IntelliJ viser, at applikationen er startet, åbnes systemet i en webbrowser på:
+Når konsollen i IntelliJ IDEA viser, at applikationen er startet, åbnes systemet i en webbrowser på:
 
 **http://localhost:8080**
 
-Systemet har tre roller og derfor tre brugere. Hver rolle har sine egne funktioner.
+Systemet har tre brugerroller, som hver har adgang til forskellige funktioner. Nedenfor ses loginoplysningerne for de tre demo-brugere:
 
-For at logge ind som dataregistrering:
-Brugernavn: demo
-password:demo
-
-For at logge ind som skade og udbedring:
-Brugernavn: demo_skade
-Password:demo
-
-For at logge ind som forretningsudvikling:
-Brugernavn:demo_forretning
-Password:demo
+| Brugerrolle | Brugernavn | Adgangskode |
+|---|---|---|
+| Dataregistrering | `demo` | `demo` |
+| Skade og udbedring | `demo_skade` | `demo` |
+| Forretningsudvikling | `demo_forretning` | `demo` |
