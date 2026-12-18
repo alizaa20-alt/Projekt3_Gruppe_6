@@ -75,6 +75,7 @@ Når konsollen i IntelliJ viser, at applikationen er startet, åbnes systemet i 
 **http://localhost:8080**
 
 Systemet har tre roller og derfor tre brugere. Hver rolle har sine egne funktioner.
+
 For at logge ind som dataregistrering:
 Brugernavn: demo
 password:demo
