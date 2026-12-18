@@ -36,6 +36,11 @@ FLUSH PRIVILEGES;
 ```
 
 ### Trin B: Opret database, tabeller og testdata
+
+1. Klon eller download projektet fra GitHub og åbn projektmappen i **IntelliJ IDEA**.
+2. Vent på, at IntelliJ/Maven automatisk downloader alle afhængigheder fra `pom.xml`.
+3. Kontrollér under **File -> Project Structure -> Project**, at **SDK** er sat til **Java 17**.
+
 SQL-scripts til gendannelse af databasen ligger i projektmappen under:
 `src/main/resources/templates/sql_scripts/`
 
@@ -58,11 +63,8 @@ spring.datasource.password=1234
 
 ## 3. Sådan startes applikationen i IntelliJ IDEA
 
-1. Klon eller download projektet fra GitHub og åbn projektmappen i **IntelliJ IDEA**.
-2. Vent på, at IntelliJ/Maven automatisk downloader alle afhængigheder fra `pom.xml`.
-3. Kontrollér under **File -> Project Structure -> Project**, at **SDK** er sat til **Java 17**.
-4. Find og åbn main-klassen **`EksamensprojektBilabonnementApplication`** under `src/main/java/...`.
-5. Klik på den grønne **Run**-knap (eller tryk `Shift + F10`) for at starte Spring Boot-serveren.
+1. Find og åbn main-klassen **`EksamensprojektBilabonnementApplication`** under `src/main/java/...`.
+2. Klik på den grønne **Run**-knap (eller tryk `Shift + F10`) for at starte Spring Boot-serveren.
 
 ---
 
@@ -71,3 +73,16 @@ spring.datasource.password=1234
 Når konsollen i IntelliJ viser, at applikationen er startet, åbnes systemet i en webbrowser på:
 
 **http://localhost:8080**
+
+Systemet har tre roller og derfor tre brugere. Hver rolle har sine egne funktioner.
+For at logge ind som dataregistrering:
+-Brugernavn: demo
+-password:demo
+
+For at logge ind som skade og udbedring:
+-brugernavn: demo_skade
+-password:demo
+
+For at logge ind som forretningsudvikling:
+-brugernavn:demo_forretning
+-password:demo
